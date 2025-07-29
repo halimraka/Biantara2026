@@ -146,5 +146,6 @@
 
 ### Changed
 - CHANGED TO ASTRO BABYYYYY
+- Update README.md with latest changelog
 
 ### Removed

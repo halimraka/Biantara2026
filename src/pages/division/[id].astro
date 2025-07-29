@@ -171,10 +171,76 @@ const {
 
 const pageTitle = `${divisionName} Division`;
 
-const memberImages = Object.values(import.meta.glob('../../assets/images/member/**/*.webp', { eager: true })) as any[]
+// Import semua image yang diperlukan
+import rpKadiv from '../../assets/images/member/racing-plane/kadiv.webp';
+import rpMechLead from '../../assets/images/member/racing-plane/mech-lead.webp';
+import rpMech1 from '../../assets/images/member/racing-plane/mech1.webp';
+import rpMech2 from '../../assets/images/member/racing-plane/mech2.webp';
+import rpMech3 from '../../assets/images/member/racing-plane/mech3.webp';
+import rpElecLead from '../../assets/images/member/racing-plane/elec-lead.webp';
+import rpElec1 from '../../assets/images/member/racing-plane/elec1.webp';
+import rpElectronic2 from '../../assets/images/member/racing-plane/electronic2.webp';
+import rpSysLead from '../../assets/images/member/racing-plane/sys-lead.webp';
+import rpSys1 from '../../assets/images/member/racing-plane/sys1.webp';
+
+import fwKadiv from '../../assets/images/member/fixed-wing/kadiv.webp';
+import fwMechLead from '../../assets/images/member/fixed-wing/mech-lead.webp';
+import fwMech1 from '../../assets/images/member/fixed-wing/mech1.webp';
+import fwMech2 from '../../assets/images/member/fixed-wing/mech2.webp';
+import fwMech3 from '../../assets/images/member/fixed-wing/mech3.webp';
+import fwMech4 from '../../assets/images/member/fixed-wing/mech4.webp';
+import fwMech5 from '../../assets/images/member/fixed-wing/mech5.webp';
+import fwElcLead from '../../assets/images/member/fixed-wing/elc-lead.webp';
+import fwElc1 from '../../assets/images/member/fixed-wing/elc1.webp';
+import fwElc2 from '../../assets/images/member/fixed-wing/elc2.webp';
+import fwElc3 from '../../assets/images/member/fixed-wing/elc3.webp';
+import fwElc4 from '../../assets/images/member/fixed-wing/elc4.webp';
+import fwSysLead from '../../assets/images/member/fixed-wing/sys-lead.webp';
+import fwSys1 from '../../assets/images/member/fixed-wing/sys1.webp';
+import fwSys2 from '../../assets/images/member/fixed-wing/sys2.webp';
+
+import mgrFw1 from '../../assets/images/member/manager/mgr-fw1.webp';
+import mgrFw2 from '../../assets/images/member/manager/mgr-fw2.webp';
+import mgrRp1 from '../../assets/images/member/manager/mgr-rp1.webp';
+import mgrRp2 from '../../assets/images/member/manager/mgr-rp2.webp';
+
+// Image mapping
+const imageMap: Record<string, any> = {
+  'racing-plane/kadiv.webp': rpKadiv,
+  'racing-plane/mech-lead.webp': rpMechLead,
+  'racing-plane/mech1.webp': rpMech1,
+  'racing-plane/mech2.webp': rpMech2,
+  'racing-plane/mech3.webp': rpMech3,
+  'racing-plane/elec-lead.webp': rpElecLead,
+  'racing-plane/elec1.webp': rpElec1,
+  'racing-plane/electronic2.webp': rpElectronic2,
+  'racing-plane/sys-lead.webp': rpSysLead,
+  'racing-plane/sys1.webp': rpSys1,
+  
+  'fixed-wing/kadiv.webp': fwKadiv,
+  'fixed-wing/mech-lead.webp': fwMechLead,
+  'fixed-wing/mech1.webp': fwMech1,
+  'fixed-wing/mech2.webp': fwMech2,
+  'fixed-wing/mech3.webp': fwMech3,
+  'fixed-wing/mech4.webp': fwMech4,
+  'fixed-wing/mech5.webp': fwMech5,
+  'fixed-wing/elc-lead.webp': fwElcLead,
+  'fixed-wing/elc1.webp': fwElc1,
+  'fixed-wing/elc2.webp': fwElc2,
+  'fixed-wing/elc3.webp': fwElc3,
+  'fixed-wing/elc4.webp': fwElc4,
+  'fixed-wing/sys-lead.webp': fwSysLead,
+  'fixed-wing/sys1.webp': fwSys1,
+  'fixed-wing/sys2.webp': fwSys2,
+  
+  'manager/mgr-fw1.webp': mgrFw1,
+  'manager/mgr-fw2.webp': mgrFw2,
+  'manager/mgr-rp1.webp': mgrRp1,
+  'manager/mgr-rp2.webp': mgrRp2,
+};
+
 const getImagePath = (filename: string) => {
-  const image = memberImages.find(img => img.default.src.includes(filename.replace('.webp', '')));
-  return image?.default;
+  return imageMap[filename];
 };
 ---
 
