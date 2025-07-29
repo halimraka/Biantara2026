@@ -140,3 +140,8 @@
 
 ### Removed
 - Removed Want to Partner section
+
+## Biantara V.A9.3 - 29-07-2025
+
+### Changed
+- Minor improvements
