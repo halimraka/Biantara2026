@@ -1,43 +1,150 @@
-# Astro Starter Kit: Minimal
+# 🧾 Changelog
+## Biantara V.A2 - 07-06-2025
 
-```sh
-npm create astro@latest -- --template minimal
-```
+### Added
+- Added loading page
+- Added showcase image in description section
+- Added timeline section
+- Added FAQ section
 
-> 🧑‍🚀 **Seasoned astronaut?** Delete this file. Have fun!
+### Changed
+- Changed some contents
 
-## 🚀 Project Structure
+## Removed
+- Removed "Learn More About Us" button
+- Removed the gallery section in the header
 
-Inside of your Astro project, you'll see the following folders and files:
+## Biantara V.A2.1 - 07-06-2025
 
-```text
-/
-├── public/
-├── src/
-│   └── pages/
-│       └── index.astro
-└── package.json
-```
+### Added
+- Added Vercel Web Analytics script 
 
-Astro looks for `.astro` or `.md` files in the `src/pages/` directory. Each page is exposed as a route based on its file name.
+### Changed
 
-There's nothing special about `src/components/`, but that's where we like to put any Astro/React/Vue/Svelte/Preact components.
+### Removed
 
-Any static assets, like images, can be placed in the `public/` directory.
+## Biantara V.A3 - 09-06-2025
 
-## 🧞 Commands
+### Added
+- Added chevron menu on header
+- Added some elements
+- Added AOS for some images
 
-All commands are run from the root of the project, from a terminal:
+### Changed
+- Changed title from Biantara UAV Unsoed to Home | Biantara UAV Unsoed
+- Changed hover:transition to hover:text-black on header
+- Changed description for "Our Division" section
+- Slight change on timeline section
 
-| Command                   | Action                                           |
-| :------------------------ | :----------------------------------------------- |
-| `npm install`             | Installs dependencies                            |
-| `npm run dev`             | Starts local dev server at `localhost:4321`      |
-| `npm run build`           | Build your production site to `./dist/`          |
-| `npm run preview`         | Preview your build locally, before deploying     |
-| `npm run astro ...`       | Run CLI commands like `astro add`, `astro check` |
-| `npm run astro -- --help` | Get help using the Astro CLI                     |
+### Removed
 
-## 👀 Want to learn more?
+## Biantara V.A3.1 - 09-06-2025
 
-Feel free to check [our documentation](https://docs.astro.build) or jump into our [Discord server](https://astro.build/chat).
+### Added
+- Added racing-plane.html
+
+### Changed
+
+### Removed
+
+## Biantara V.A4.1 - 09-06-2025
+
+### Added
+- Added more information at footer
+- Added AOS in image in racing-plane.html
+- Added fixed-wing.html (still beta)
+
+### Changed
+- Changed the member section in racing-plane.html
+- Changed error.html
+- Changed directory for every images
+
+### Removed
+
+## Biantara V.A5 - 29-06-2025
+
+### Added
+- Added countdown section
+- Added Fixed Wing and Manager page
+
+### Changed
+- Changed data-aos to either fade-up, fade-down, or fade-left 
+- Changed Racing Plane page
+
+### Removed
+
+## Biantara V.A6 - 09-07-2025
+
+### Added
+- Added sponsor section
+- Added Tiktok hyperlink
+
+
+### Changed
+- Changed some information content
+- Changed fleet name
+
+### Removed
+- Removed mailto and tel in the footer
+
+## Biantara V.A7 - 23-07-2025
+
+### Added
+- Added google site verification
+- Added meta tag for SEO
+- Added sitemap.xml and robots.txt
+- Added countdown for KRTI
+- Added Partner With Us section over the footer
+
+### Changed
+- Changed some heading for SEO
+- Changed ref link from https://krti.kemdiktisaintek.go.id/ to https://kemdiktisaintek.go.id/pengumuman/pendidikan-tinggi/panduan-krti-2025/
+- Changed some resources
+- Changed some member's pict
+- Compressing majority of the resources
+
+### Removed
+- Removed LinkedIn section for member who doesnt have LinkedIn (or i just havent found their LinkedIn)
+- Removed 1 member
+
+## Biantara V.A7.1 - 23-07-2025
+
+### Added
+
+### Changed
+
+### Removed
+- Removed media="print" onload="this.media='all'" for aos
+
+## Biantara V.A8 - 25-07-2025
+
+### Added
+- Added about-us.html
+
+### Changed
+- Changed KRTI date
+- Changed text color for division in index.html
+
+### Removed
+- Removed question mark element in index.html
+
+## Biantara V.A8.1 - 25-07-2025
+
+### Added
+- Added bold text for header
+
+### Changed
+- Major bug improvement
+
+### Removed
+
+## Biantara V.A9 - 29-07-2025
+
+### Added
+- Added 3d display
+- Added bold text to paragraph in index
+
+### Changed
+- CHANGED TO ASTRO BABYYYYY
+
+### Removed
