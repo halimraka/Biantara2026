@@ -1,0 +1,24 @@
+---
+const contacts = [
+    {
+        icon: "fas fa-phone",
+        value: "+62 899-6959-063"
+    },
+    {
+        icon: "fas fa-envelope", 
+        value: "biantarasrt@gmail.com"
+    }
+];
+---
+
+<div class="text-center md:text-left">
+    <h3 class="text-xl font-bold mb-4">Contact</h3>
+    <div class="space-y-3">
+        {contacts.map((contact) => (
+            <div class="flex items-center justify-center md:justify-start">
+                <i class={`${contact.icon} text-sm mr-3`}></i>
+                <p>{contact.value}</p>
+            </div>
+        ))}
+    </div>
+</div>

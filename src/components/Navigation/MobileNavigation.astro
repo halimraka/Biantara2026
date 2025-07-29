@@ -1,0 +1,65 @@
+---
+import MobileDivisionMenu from './MobileDivisionMenu.astro';
+
+interface Props {
+    currentPath: string;
+}
+
+const { currentPath } = Astro.props;
+
+// Check if current page is active
+function isActive(path: string): boolean {
+    return currentPath === path;
+}
+---
+
+<nav id="mobile-menu" class="md:hidden top-16 fixed left-0 right-0 header-bg mt-2 hidden rounded-b-lg">
+    <div class="container mx-auto">
+        <div class="flex flex-col space-y-2 py-4">
+            <a href="/about-us" 
+               class={`text-lg py-2 ${isActive('/about-us') ? 'font-bold text-white' : ''}`}>
+               About Us
+            </a>
+            <MobileDivisionMenu currentPath={currentPath} />
+        </div>
+    </div>
+</nav>
+
+<style>
+    #mobile-menu {
+        transition: all 0.3s ease;
+    }
+</style>
+
+<script>
+    const mobileMenuBtn = document.getElementById('mobile-menu-btn');
+    const mobileMenu = document.getElementById('mobile-menu');
+    const menuIcon = mobileMenuBtn?.querySelector('i');
+
+    mobileMenuBtn?.addEventListener('click', () => {
+        const isHidden = mobileMenu?.classList.contains('hidden');
+        
+        if (isHidden) {
+            mobileMenu?.classList.remove('hidden');
+            menuIcon?.classList.replace('fa-bars', 'fa-times');
+        } else {
+            mobileMenu?.classList.add('hidden');
+            menuIcon?.classList.replace('fa-times', 'fa-bars');
+        }
+    });
+    
+    document.querySelectorAll('#mobile-menu a').forEach(link => {
+        link.addEventListener('click', () => {
+            mobileMenu?.classList.add('hidden');
+            menuIcon?.classList.replace('fa-times', 'fa-bars');
+        });
+    });
+
+    document.addEventListener('click', (event) => {
+        const target = event.target as Element;
+        if (!mobileMenuBtn?.contains(target) && !mobileMenu?.contains(target)) {
+            mobileMenu?.classList.add('hidden');
+            menuIcon?.classList.replace('fa-times', 'fa-bars');
+        }
+    });
+</script>

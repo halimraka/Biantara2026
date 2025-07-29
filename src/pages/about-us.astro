@@ -1,0 +1,679 @@
+---
+import { Image } from "astro:assets";
+import BodyLayout from "../layouts/BodyLayout.astro";
+import "../styles/global.css";
+const pageTitle = "About Us";
+const mediaImages = Object.values(import.meta.glob('../assets/images/media/*.{jpg,jpeg,webp}', { eager: true })) as any[]
+const imageMap = {
+  "news1": mediaImages.find(img => img.default.src.includes('news1')),
+  "news2": mediaImages.find(img => img.default.src.includes('news2')),
+  "news3": mediaImages.find(img => img.default.src.includes('news3')),
+  "news4": mediaImages.find(img => img.default.src.includes('news4')),
+  "news5": mediaImages.find(img => img.default.src.includes('news5')),
+  "news6": mediaImages.find(img => img.default.src.includes('news6')),
+}
+---
+
+<BodyLayout pageTitle={pageTitle}>
+    <section class="py-20 about-bg flex items-center justify-center" style="min-height: 85vh;">
+        <div class="container mx-auto px-4">
+            <div class="text-center max-w-5xl mx-auto">
+                <h1 class="text-4xl md:text-6xl font-extrabold text-white mb-4 md:mb-6 leading-tight mt-2 md:mt-0">ABOUT</h1>
+                <h2 class="text-4xl md:text-5xl font-extrabold text-white mb-12 leading-tight">BIANTARA TEAM</h2>
+
+                <div class="max-w-4xl mx-auto">
+                    <p class="text-white text-base md:text-2xl leading-relaxed font-light">The name <span class="font-semibold">"Biantara"</span> is derived from the words <span class="font-semibold">"Bird"</span> and <span class="font-semibold">"Nusantara,"</span> representing a mechanical bird created by Indonesian youth. It reflects our mission to fly across the archipelago, while promoting innovation, precision, and national pride through UAV technology.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="py-16 section-bg">
+        <div class="container mx-auto px-4">
+            <div class="text-center mb-12">
+                <h2 class="text-3xl md:text-4xl font-bold text-gray-800 mb-2 mt-12">Our Supervisor</h2>
+                <div class="w-24 h-1 bg-red-600 mx-auto mb-6"></div>
+                <p class="text-xl text-gray-600 max-w-2xl mx-auto">Under the guidance of experienced faculty member who leads our journey in UAV innovation</p>
+            </div>
+
+            <div class="max-w-4xl mx-auto">
+                <div class="flex flex-col items-center">
+                    <div class="mb-8">
+                        <img src="images/supervisor/sup.png" alt="Ir. Dadang Iskandar, S.T., M.Eng. - Biantara UAV Supervisor" class="w-auto h-48 md:h-80 object-cover rounded-lg" data-aos="fade-up" data-aos-duration="900" loading="lazy">
+                    </div>
+                    
+                    <div class="text-center">
+                        <h3 class="text-2xl font-bold text-gray-800 mb-2" data-aos="fade-up" data-aos-duration="900">Ir. Dadang Iskandar, S.T., M.Eng.</h3>
+                        <p class="text-red-600 font-semibold mb-1" data-aos="fade-up" data-aos-duration="900">Team Supervisor</p>
+                        <p class="text-gray-600 text-sm mb-6" data-aos="fade-up" data-aos-duration="900">Informatics Department</p>
+                        
+                        <div class="flex justify-center space-x-4" data-aos="fade-up" data-aos-duration="900">
+                            <a href="mailto:dadang.iskandar@unsoed.ac.id" target="_blank" class="w-12 h-12 border-2 border-red-400 rounded-lg flex items-center justify-center hover:bg-white hover:text-red-600 transition-all duration-300">
+                                <i class="fas fa-envelope text-lg"></i>
+                            </a>
+                            <a href="https://www.linkedin.com/in/dadang-iskandar-3a46a3228/" target="_blank" class="w-12 h-12 border-2 border-red-400 rounded-lg flex items-center justify-center hover:bg-white hover:text-red-600 transition-all duration-300">
+                                <i class="fab fa-linkedin text-lg"></i>
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="py-16 bg-gray-900">
+        <div class="container mx-auto px-4">
+            <div class="text-center mb-12">
+                <h2 class="text-3xl md:text-4xl font-bold text-white mb-2">Our Aircraft Designs</h2>
+                <div class="w-24 h-1 bg-red-600 mx-auto mb-6"></div>
+                <p class="text-xl text-gray-300 max-w-2xl mx-auto">
+                    Explore our innovative UAV designs crafted with precision and engineering excellence
+                </p>
+            </div>
+
+            <div class="max-w-6xl mx-auto">
+                <div class="relative mb-12">
+                    <div id="aircraft-slider" class="overflow-hidden">
+                        <div class="flex transition-transform duration-500 ease-in-out" id="slider-container">
+                            <!-- Clone Slide 3 -->
+                            <div class="w-full flex-shrink-0 px-4">
+                                <div class="bg-gray-800 rounded-3xl p-8 shadow-2xl">
+                                    <div class="aspect-video bg-gradient-to-br from-gray-700 to-gray-900 rounded-2xl mb-6 flex items-center justify-center overflow-hidden">
+                                        <model-viewer 
+                                            src="/models/gen3secret.glb" 
+                                            alt="Fixed Wing 3D Model" 
+                                            auto-rotate 
+                                            auto-rotate-delay="0"
+                                            camera-controls 
+                                            shadow-intensity="1"
+                                            environment-image="neutral"
+                                            interaction-prompt="none"
+                                            camera-orbit="30deg 75deg 5m"
+                                            class="w-full h-full rounded-2xl"
+                                            style="background-color: transparent;"
+                                            loading="eager">
+                                        </model-viewer>
+                                    </div>
+                                    <div class="grid md:grid-cols-2 gap-8">
+                                        <div>
+                                            <h3 class="text-2xl font-bold text-white mb-2">???</h3>
+                                            <h2 class="text-lg font-semibold text-white mb-4">???</h2>
+                                            <p class="text-gray-300 mb-6 leading-relaxed">
+                                                ???
+                                            </p>
+                                        </div>
+                                        <div class="bg-gray-700 rounded-xl p-6">
+                                            <h4 class="text-lg font-semibold text-white mb-4">Specifications</h4>
+                                            <div class="space-y-3 text-sm">
+                                                <div class="flex justify-between">
+                                                    <span class="text-gray-300">Wingspan:</span>
+                                                    <span class="text-white font-medium">???</span>
+                                                </div>
+                                                <div class="flex justify-between">
+                                                    <span class="text-gray-300">Weight:</span>
+                                                    <span class="text-white font-medium">???</span>
+                                                </div>
+                                                <div class="flex justify-between">
+                                                    <span class="text-gray-300">Max Speed:</span>
+                                                    <span class="text-white font-medium">???</span>
+                                                </div>
+                                                <div class="flex justify-between">
+                                                    <span class="text-gray-300">Flight Time:</span>
+                                                    <span class="text-white font-medium">???</span>
+                                                </div>
+                                                <div class="flex justify-between">
+                                                    <span class="text-gray-300">Material:</span>
+                                                    <span class="text-white font-medium">???</span>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="w-full flex-shrink-0 px-4">
+                                <div class="bg-gray-800 rounded-3xl p-8 shadow-2xl">
+                                    <div class="aspect-video bg-gradient-to-br from-gray-700 to-gray-900 rounded-2xl mb-6 flex items-center justify-center overflow-hidden">
+                                        <model-viewer 
+                                            src="/models/gen1.glb" 
+                                            alt="Racing Plane 3D Model" 
+                                            auto-rotate 
+                                            auto-rotate-delay="0"
+                                            camera-controls 
+                                            shadow-intensity="1"
+                                            environment-image="neutral"
+                                            interaction-prompt="none"
+                                            camera-orbit="30deg 75deg 5m"
+                                            class="w-full h-full rounded-2xl"
+                                            style="background-color: transparent;"
+                                            loading="eager">
+                                        </model-viewer>
+                                    </div>
+                                    <div class="grid md:grid-cols-2 gap-8">
+                                        <div>
+                                            <h3 class="text-2xl font-bold text-white mb-2">Racing Plane</h3>
+                                            <h2 class="text-lg font-semibold text-white mb-4">The First Gen</h2>
+                                            <p class="text-gray-300 mb-6 leading-relaxed">
+                                                High-speed racing aircraft designed for competitive UAV racing. Built for agility, speed, and precision maneuvers.
+                                            </p>
+                                        </div>
+                                        <div class="bg-gray-700 rounded-xl p-6">
+                                            <h4 class="text-lg font-semibold text-white mb-4">Specifications</h4>
+                                            <div class="space-y-3 text-sm">
+                                                <div class="flex justify-between">
+                                                    <span class="text-gray-300">Wingspan:</span>
+                                                    <span class="text-white font-medium">1.35m</span>
+                                                </div>
+                                                <div class="flex justify-between">
+                                                    <span class="text-gray-300">Weight:</span>
+                                                    <span class="text-white font-medium">2.95kg</span>
+                                                </div>
+                                                <div class="flex justify-between">
+                                                    <span class="text-gray-300">Max Speed:</span>
+                                                    <span class="text-white font-medium">120 km/h</span>
+                                                </div>
+                                                <div class="flex justify-between">
+                                                    <span class="text-gray-300">Flight Time:</span>
+                                                    <span class="text-white font-medium">3 minutes</span>
+                                                </div>
+                                                <div class="flex justify-between">
+                                                    <span class="text-gray-300">Material:</span>
+                                                    <span class="text-white font-medium">Hardfoam</span>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="w-full flex-shrink-0 px-4">
+                                <div class="bg-gray-800 rounded-3xl p-8 shadow-2xl">
+                                    <div class="aspect-video bg-gradient-to-br from-gray-700 to-gray-900 rounded-2xl mb-6 flex items-center justify-center overflow-hidden">
+                                        <model-viewer 
+                                            src="/models/gen2.glb" 
+                                            alt="Fixed Wing 3D Model" 
+                                            auto-rotate 
+                                            auto-rotate-delay="0"
+                                            camera-controls 
+                                            shadow-intensity="1"
+                                            environment-image="neutral"
+                                            interaction-prompt="none"
+                                            camera-orbit="30deg 75deg 5m"
+                                            class="w-full h-full rounded-2xl"
+                                            style="background-color: transparent;"
+                                            loading="eager">
+                                        </model-viewer>
+                                    </div>
+                                    <div class="grid md:grid-cols-2 gap-8">
+                                        <div>
+                                            <h3 class="text-2xl font-bold text-white mb-2">Racing Plane</h3>
+                                            <h2 class="text-lg font-semibold text-white mb-4">Bimark</h2>
+                                            <p class="text-gray-300 mb-6 leading-relaxed">
+                                                Versatile fixed-wing aircraft optimized for surveillance, mapping, and long-distance missions with excellent stability.
+                                            </p>
+                                        </div>
+                                        <div class="bg-gray-700 rounded-xl p-6">
+                                            <h4 class="text-lg font-semibold text-white mb-4">Specifications</h4>
+                                            <div class="space-y-3 text-sm">
+                                                <div class="flex justify-between">
+                                                    <span class="text-gray-300">Wingspan:</span>
+                                                    <span class="text-white font-medium">1.3m</span>
+                                                </div>
+                                                <div class="flex justify-between">
+                                                    <span class="text-gray-300">Weight:</span>
+                                                    <span class="text-white font-medium">2.9kg</span>
+                                                </div>
+                                                <div class="flex justify-between">
+                                                    <span class="text-gray-300">Max Speed:</span>
+                                                    <span class="text-white font-medium">140 km/h</span>
+                                                </div>
+                                                <div class="flex justify-between">
+                                                    <span class="text-gray-300">Flight Time:</span>
+                                                    <span class="text-white font-medium">3 minutes</span>
+                                                </div>
+                                                <div class="flex justify-between">
+                                                    <span class="text-gray-300">Material:</span>
+                                                    <span class="text-white font-medium">Hardfoam</span>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="w-full flex-shrink-0 px-4">
+                                <div class="bg-gray-800 rounded-3xl p-8 shadow-2xl">
+                                    <div class="aspect-video bg-gradient-to-br from-gray-700 to-gray-900 rounded-2xl mb-6 flex items-center justify-center overflow-hidden">
+                                        <model-viewer 
+                                            src="/models/gen3secret.glb" 
+                                            alt="Fixed Wing 3D Model" 
+                                            auto-rotate 
+                                            auto-rotate-delay="0"
+                                            camera-controls 
+                                            shadow-intensity="1"
+                                            environment-image="neutral"
+                                            interaction-prompt="none"
+                                            camera-orbit="30deg 75deg 5m"
+                                            class="w-full h-full rounded-2xl"
+                                            style="background-color: transparent;"
+                                            loading="eager">
+                                        </model-viewer>
+                                    </div>
+                                    <div class="grid md:grid-cols-2 gap-8">
+                                        <div>
+                                            <h3 class="text-2xl font-bold text-white mb-2">???</h3>
+                                            <h2 class="text-lg font-semibold text-white mb-4">???</h2>
+                                            <p class="text-gray-300 mb-6 leading-relaxed">
+                                                ???
+                                            </p>
+                                        </div>
+                                        <div class="bg-gray-700 rounded-xl p-6">
+                                            <h4 class="text-lg font-semibold text-white mb-4">Specifications</h4>
+                                            <div class="space-y-3 text-sm">
+                                                <div class="flex justify-between">
+                                                    <span class="text-gray-300">Wingspan:</span>
+                                                    <span class="text-white font-medium">???</span>
+                                                </div>
+                                                <div class="flex justify-between">
+                                                    <span class="text-gray-300">Weight:</span>
+                                                    <span class="text-white font-medium">???</span>
+                                                </div>
+                                                <div class="flex justify-between">
+                                                    <span class="text-gray-300">Max Speed:</span>
+                                                    <span class="text-white font-medium">???</span>
+                                                </div>
+                                                <div class="flex justify-between">
+                                                    <span class="text-gray-300">Flight Time:</span>
+                                                    <span class="text-white font-medium">???</span>
+                                                </div>
+                                                <div class="flex justify-between">
+                                                    <span class="text-gray-300">Material:</span>
+                                                    <span class="text-white font-medium">???</span>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- Clone Slide 1 -->
+                            <div class="w-full flex-shrink-0 px-4">
+                                <div class="bg-gray-800 rounded-3xl p-8 shadow-2xl">
+                                    <div class="aspect-video bg-gradient-to-br from-gray-700 to-gray-900 rounded-2xl mb-6 flex items-center justify-center overflow-hidden">
+                                        <model-viewer 
+                                            src="/models/gen1.glb" 
+                                            alt="Racing Plane 3D Model" 
+                                            auto-rotate 
+                                            auto-rotate-delay="0"
+                                            camera-controls 
+                                            shadow-intensity="1"
+                                            environment-image="neutral"
+                                            interaction-prompt="none"
+                                            camera-orbit="30deg 75deg 5m"
+                                            class="w-full h-full rounded-2xl"
+                                            style="background-color: transparent;"
+                                            loading="eager">
+                                        </model-viewer>
+                                    </div>
+                                    <div class="grid md:grid-cols-2 gap-8">
+                                        <div>
+                                            <h3 class="text-2xl font-bold text-white mb-2">Racing Plane</h3>
+                                            <h2 class="text-lg font-semibold text-white mb-4">The First Gen</h2>
+                                            <p class="text-gray-300 mb-6 leading-relaxed">
+                                                High-speed racing aircraft designed for competitive UAV racing. Built for agility, speed, and precision maneuvers.
+                                            </p>
+                                        </div>
+                                        <div class="bg-gray-700 rounded-xl p-6">
+                                            <h4 class="text-lg font-semibold text-white mb-4">Specifications</h4>
+                                            <div class="space-y-3 text-sm">
+                                                <div class="flex justify-between">
+                                                    <span class="text-gray-300">Wingspan:</span>
+                                                    <span class="text-white font-medium">1.35m</span>
+                                                </div>
+                                                <div class="flex justify-between">
+                                                    <span class="text-gray-300">Weight:</span>
+                                                    <span class="text-white font-medium">2.95kg</span>
+                                                </div>
+                                                <div class="flex justify-between">
+                                                    <span class="text-gray-300">Max Speed:</span>
+                                                    <span class="text-white font-medium">120 km/h</span>
+                                                </div>
+                                                <div class="flex justify-between">
+                                                    <span class="text-gray-300">Flight Time:</span>
+                                                    <span class="text-white font-medium">3 minutes</span>
+                                                </div>
+                                                <div class="flex justify-between">
+                                                    <span class="text-gray-300">Material:</span>
+                                                    <span class="text-white font-medium">Hardfoam</span>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="flex justify-center space-x-3 mt-8">
+                        <button class="indicator w-3 h-3 rounded-full bg-gray-600 hover:bg-red-400 transition-all duration-300 hover:scale-125" data-slide="0"></button>
+                        <button class="indicator w-3 h-3 rounded-full bg-gray-600 hover:bg-red-400 transition-all duration-300 hover:scale-125" data-slide="1"></button>
+                        <button class="indicator w-3 h-3 rounded-full bg-gray-600 hover:bg-red-400 transition-all duration-300 hover:scale-125" data-slide="2"></button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    
+
+    <section class="py-16 bg-white">
+        <div class="container mx-auto px-4">
+            <div class="text-center mb-12">
+                <h2 class="text-3xl md:text-4xl font-bold text-gray-800 mb-2">Biantara in the Spotlight</h2>
+                <div class="w-24 h-1 bg-red-600 mx-auto mb-6"></div>
+                <p class="text-xl text-gray-600 max-w-2xl mx-auto">
+                    Our achievements and innovations have been recognized by various media news
+                </p>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8 max-w-6xl mx-auto">
+                <div class="bg-gray-50 rounded-2xl overflow-hidden hover:shadow-lg transition-all duration-300 hover:-translate-y-2" data-aos="fade-up" data-aos-duration="900">
+                    <Image src={imageMap["news6"]?.default} alt="UKM Soedirman Robotic Siap Mengudara di KRTI Nasional 2024" class="w-full h-48 object-cover" loading="lazy" />
+                    <div class="p-6">
+                        <h3 class="text-lg font-bold text-gray-800 mb-2">UKM Soedirman Robotic Siap Mengudara di KRTI Nasional 2024</h3>
+                        <a href="https://rri.co.id/daerah/920331/ukm-soedirman-robotic-siap-mengudara-di-krti-nasional-2024" target="_blank" class="text-red-600 hover:text-red-700 text-sm font-semibold">Read More</a>
+                    </div>
+                </div>
+
+                <div class="bg-gray-50 rounded-2xl overflow-hidden hover:shadow-lg transition-all duration-300 hover:-translate-y-2" data-aos="fade-up" data-aos-duration="900" data-aos-delay="200">
+                    <Image src={imageMap["news5"]?.default} alt="KRTI 2024 Biantara RP & FW" class="w-full h-48 object-cover" loading="lazy" />
+                    <div class="p-6">
+                        <h3 class="text-lg font-bold text-gray-800 mb-2">KRTI 2024 Biantara RP & FW</h3>
+                        <a href="https://www.instagram.com/p/DCG8G3ePp8x/" target="_blank" class="text-red-600 hover:text-red-700 text-sm font-semibold">Read More</a>
+                    </div>
+                </div>
+
+                <div class="bg-gray-50 rounded-2xl overflow-hidden hover:shadow-lg transition-all duration-300 hover:-translate-y-2" data-aos="fade-up" data-aos-duration="900" data-aos-delay="400">
+                    <Image src={imageMap["news4"]?.default} alt="UKM Soedirman Robotic Team Lolos Seleksi Wilayah, Siap Berkompetisi di KRTI Nasional 2024" class="w-full h-48 object-cover" loading="lazy" />
+                    <div class="p-6">
+                        <h3 class="text-lg font-bold text-gray-800 mb-2">UKM Soedirman Robotic Team Lolos Seleksi Wilayah, Siap Berkompetisi di KRTI Nasional 2024</h3>
+                        <a href="https://banyumas.suaramerdeka.com/pendidikan/0913387616/ukm-soedirman-robotic-team-lolos-seleksi-wilayah-siap-berkompetisi-di-krti-nasional-2024" target="_blank" class="text-red-600 hover:text-red-700 text-sm font-semibold">Read More</a>
+                    </div>
+                </div>
+
+                <div class="bg-gray-50 rounded-2xl overflow-hidden hover:shadow-lg transition-all duration-300 hover:-translate-y-2" data-aos="fade-up" data-aos-duration="900">
+                    <Image src={imageMap["news3"]?.default} alt="Lolos Seleksi Wilayah, UKM Soedirman Robotic Team Siap Mengudara di KRTI Nasional 2024" class="w-full h-48 object-cover" loading="lazy" />
+                    <div class="p-6">
+                        <h3 class="text-lg font-bold text-gray-800 mb-2">Lolos Seleksi Wilayah, UKM Soedirman Robotic Team Siap Mengudara di KRTI Nasional 2024</h3>
+                        <a href="https://purwokerto.inews.id/read/483169/lolos-seleksi-wilayah-ukm-soedirman-robotic-team-siap-mengudara-di-krti-nasional-2024" target="_blank" class="text-red-600 hover:text-red-700 text-sm font-semibold">Read More</a>
+                    </div>
+                </div>
+
+                <div class="bg-gray-50 rounded-2xl overflow-hidden hover:shadow-lg transition-all duration-300 hover:-translate-y-2" data-aos="fade-up" data-aos-duration="900" data-aos-delay="200">
+                    <Image src={imageMap["news2"]?.default} alt="Pertama Berpartisipasi, Tim Biantara Unsoed Sabet Juara 3 Kontes Robot Terbang Indonesia" class="w-full h-48 object-cover" loading="lazy" />
+                    <div class="p-6">
+                        <h3 class="text-lg font-bold text-gray-800 mb-2">Pertama Berpartisipasi, Tim Biantara Unsoed Sabet Juara 3 Kontes Robot Terbang Indonesia</h3>
+                        <a href="https://edukasi.sindonews.com/read/1216355/211/pertama-berpartisipasi-tim-biantara-unsoed-sabet-juara-3-kontes-robot-terbang-indonesia-1696317037" target="_blank" class="text-red-600 hover:text-red-700 text-sm font-semibold">Read More</a>
+                    </div>
+                </div>
+
+                <div class="bg-gray-50 rounded-2xl overflow-hidden hover:shadow-lg transition-all duration-300 hover:-translate-y-2" data-aos="fade-up" data-aos-duration="900" data-aos-delay="400">
+                    <Image src={imageMap["news1"]?.default} alt="Tim Biantara UNSOED Juara 3 Kontes Robot Terbang Indonesia Divisi Racing Plane" class="w-full h-48 object-cover" loading="lazy" />
+                    <div class="p-6">
+                        <h3 class="text-lg font-bold text-gray-800 mb-2">Tim Biantara UNSOED Juara 3 Kontes Robot Terbang Indonesia Divisi Racing Plane</h3>
+                        <a href="https://old.unsoed.ac.id/id/tim-biantara-unsoed-juara-3-kontes-robot-terbang-indonesia-divisi-racing-plane" target="_blank" class="text-red-600 hover:text-red-700 text-sm font-semibold">Read More</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+</BodyLayout>
+
+<script type="module" src="https://ajax.googleapis.com/ajax/libs/model-viewer/3.4.0/model-viewer.min.js"></script>
+
+<script>
+    document.addEventListener('DOMContentLoaded', function() {
+        const sliderContainer = document.getElementById('slider-container');
+        const indicators = document.querySelectorAll('.indicator');
+        
+        let currentSlide = 1;
+        const totalSlides = 3;
+        const totalSlidesWithClones = 5;
+        
+        function initSlider() {
+            if (!sliderContainer) return;
+            sliderContainer.style.transform = `translateX(-${currentSlide * 100}%)`;
+            updateIndicators();
+        }
+        
+        function updateSlider(withTransition = true) {
+            if (!sliderContainer) return;
+            
+            if (withTransition) {
+                sliderContainer.style.transition = 'transform 0.5s ease-in-out';
+            } else {
+                sliderContainer.style.transition = 'none';
+            }
+            
+            const translateX = -currentSlide * 100;
+            sliderContainer.style.transform = `translateX(${translateX}%)`;
+            
+            updateIndicators();
+        }
+        
+        function updateIndicators() {
+            indicators.forEach((indicator, index) => {
+                let realSlideIndex = currentSlide - 1;
+                if (realSlideIndex >= totalSlides) realSlideIndex = 0;
+                if (realSlideIndex < 0) realSlideIndex = totalSlides - 1;
+                
+                if (index === realSlideIndex) {
+                    indicator.classList.remove('bg-gray-600');
+                    indicator.classList.add('bg-red-600', 'scale-125');
+                } else {
+                    indicator.classList.remove('bg-red-600', 'scale-125');
+                    indicator.classList.add('bg-gray-600');
+                }
+            });
+        }
+        
+        function nextSlide() {
+            resetModelRotations();
+            currentSlide++;
+            updateSlider(true);
+            
+            if (currentSlide === totalSlidesWithClones - 1) {
+                setTimeout(() => {
+                    currentSlide = 1;
+                    updateSlider(false);
+                    resetModelRotations();
+                }, 500);
+            }
+        }
+        
+        function prevSlide() {
+            resetModelRotations();
+            currentSlide--;
+            updateSlider(true);
+            
+            if (currentSlide === 0) {
+                setTimeout(() => {
+                    currentSlide = totalSlides;
+                    updateSlider(false);
+                    resetModelRotations();
+                }, 500);
+            }
+        }
+        
+        function goToSlide(index: number) {
+            resetModelRotations();
+            currentSlide = index + 1;
+            updateSlider(true);
+        }
+
+        function resetModelRotations() {
+            setTimeout(() => {
+                const slides = document.querySelectorAll('#slider-container > div');
+                const sliderElement = document.getElementById('aircraft-slider');
+                if (!sliderElement) return;
+                
+                slides.forEach((slide, index) => {
+                    const modelViewer = slide.querySelector('model-viewer') as any;
+                    if (!modelViewer) return;
+                    
+                    const slideRect = slide.getBoundingClientRect();
+                    const containerRect = sliderElement.getBoundingClientRect();
+                    const isVisible = slideRect.left >= containerRect.left - 50 && 
+                                     slideRect.right <= containerRect.right + 50;
+                    if (!isVisible) {
+                        modelViewer.removeAttribute('auto-rotate');
+                        
+                        if (modelViewer.resetTurntableRotation) {
+                            modelViewer.resetTurntableRotation();
+                        }
+                        
+                        modelViewer.cameraOrbit = '30deg 75deg 5m';
+                        
+                        if (modelViewer.interpolateToGoal) {
+                            modelViewer.interpolateToGoal();
+                        }
+                        
+                        setTimeout(() => {
+                            modelViewer.setAttribute('auto-rotate', '');
+                            modelViewer.setAttribute('auto-rotate-delay', '0');
+                        }, 800);
+                    }
+                });
+            }, 150);
+        }
+
+        let isModelInteracting = false;
+
+        const modelViewers = document.querySelectorAll('model-viewer');
+        modelViewers.forEach((modelViewer) => {
+            modelViewer.addEventListener('mousedown', () => {
+                isModelInteracting = true;
+            });
+            
+            modelViewer.addEventListener('touchstart', () => {
+                isModelInteracting = true;
+            });
+        });
+
+        document.addEventListener('mouseup', () => {
+            if (isModelInteracting) {
+                resetAutoSlideTimer();
+            }
+            isModelInteracting = false;
+        });
+
+        document.addEventListener('touchend', () => {
+            if (isModelInteracting) {
+                resetAutoSlideTimer();
+            }
+            isModelInteracting = false;
+        });
+        
+        initSlider();
+        
+        // Event listeners for dot indicators
+        indicators.forEach((indicator, index) => {
+            indicator.addEventListener('click', () => {
+                goToSlide(index);
+                resetAutoSlideTimer();
+            });
+        });
+        
+        let autoSlideInterval = setInterval(nextSlide, 10000);
+
+        function resetAutoSlideTimer() {
+            clearInterval(autoSlideInterval);
+            autoSlideInterval = setInterval(nextSlide, 10000);
+        }
+        
+        let startX = 0;
+        let startY = 0;
+        
+        sliderContainer?.addEventListener('touchstart', (e) => {
+            if (isModelInteracting) return;
+            
+            startX = e.touches[0].clientX;
+            startY = e.touches[0].clientY;
+        });
+        
+        sliderContainer?.addEventListener('touchend', (e) => {
+            if (!startX || !startY || isModelInteracting) return;
+            
+            const endX = e.changedTouches[0].clientX;
+            const endY = e.changedTouches[0].clientY;
+            
+            const diffX = startX - endX;
+            const diffY = startY - endY;
+            
+            if (Math.abs(diffX) > Math.abs(diffY) && Math.abs(diffX) > 50) {
+                if (diffX > 0) {
+                    nextSlide();
+                } else {
+                    prevSlide();
+                }
+            }
+            
+            startX = 0;
+            startY = 0;
+        });
+
+        let isDragging = false;
+        let startMouseX = 0;
+        let startMouseY = 0;
+
+        sliderContainer?.addEventListener('mousedown', (e) => {
+            if (isModelInteracting) return;
+            
+            isDragging = true;
+            startMouseX = e.clientX;
+            startMouseY = e.clientY;
+            sliderContainer.style.cursor = 'grabbing';
+            e.preventDefault();
+        });
+
+        document.addEventListener('mousemove', (e) => {
+            if (!isDragging || !sliderContainer || isModelInteracting) return;
+            
+            const currentX = e.clientX;
+            const diffX = startMouseX - currentX;
+            
+            if (Math.abs(diffX) > 10) {
+                sliderContainer.style.opacity = '0.8';
+            }
+        });
+
+        document.addEventListener('mouseup', (e) => {
+            if (!isDragging || !sliderContainer) return;
+            
+            const endX = e.clientX;
+            const endY = e.clientY;
+            
+            const diffX = startMouseX - endX;
+            const diffY = startMouseY - endY;
+            
+            sliderContainer.style.cursor = 'grab';
+            sliderContainer.style.opacity = '1';
+            
+            if (!isModelInteracting && Math.abs(diffX) > Math.abs(diffY) && Math.abs(diffX) > 50) {
+                if (diffX > 0) {
+                    nextSlide();
+                } else {
+                    prevSlide();
+                }
+            }
+            
+            isDragging = false;
+            startMouseX = 0;
+            startMouseY = 0;
+        });
+
+        if (sliderContainer) {
+            sliderContainer.style.cursor = 'grab';
+        }
+    });
+</script>

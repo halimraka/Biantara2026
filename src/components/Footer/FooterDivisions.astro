@@ -1,0 +1,33 @@
+---
+const divisions = [
+    {
+        name: "Racing Plane",
+        url: "/division/racing-plane.html"
+    },
+    {
+        name: "Fixed Wing", 
+        url: "/division/fixed-wing.html"
+    },
+    {
+        name: "Manager",
+        url: "/division/manager.html"
+    }
+];
+---
+
+<div class="text-center md:text-left">
+    <h3 class="text-xl font-bold mb-4">Our Division</h3>
+    <ul class="space-y-3">
+        {divisions.map((division) => (
+            <li class="flex items-center justify-center md:justify-start">
+                <i class="fas fa-chevron-right text-sm mr-3"></i>
+                <a 
+                    href={division.url} 
+                    class="hover:text-red-200 transition-colors duration-300"
+                >
+                    {division.name}
+                </a>
+            </li>
+        ))}
+    </ul>
+</div>

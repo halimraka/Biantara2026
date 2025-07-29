@@ -1,0 +1,21 @@
+---
+import Logo from "./Logo.astro";
+import DesktopNavigation from "./Navigation/DesktopNavigation.astro";
+import MobileNavigation from "./Navigation/MobileNavigation.astro";
+
+// Get current path from Astro.url
+const currentPath = Astro.url.pathname;
+---
+
+<header class="header-bg text-white shadow-lg fixed top-0 w-full z-9998">
+    <div class="container mx-auto px-4">
+        <div class="flex items-center justify-between py-3">
+            <Logo />
+            <DesktopNavigation currentPath={currentPath} />
+                <button id="mobile-menu-btn" class="text-white md:hidden" title="Toggle Menu">
+                    <i class="fas fa-bars text-xl"></i>
+                </button>
+        </div>
+        <MobileNavigation currentPath={currentPath} />
+    </div>
+</header>

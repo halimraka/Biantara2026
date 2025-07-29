@@ -1,0 +1,50 @@
+---
+interface Props {
+    currentPath: string;
+}
+
+const { currentPath } = Astro.props;
+
+function isActive(path: string): boolean {
+    return currentPath === path;
+}
+---
+
+<div>
+    <button id="mobile-division-btn" class="text-lg py-2 flex items-center w-full justify-between">
+        Division
+        <i class="fas fa-chevron-down text-sm transform transition-transform duration-300"></i>
+    </button>
+    <div id="mobile-division-menu" class="hidden flex flex-col ml-4">
+        <a href="/division/racing-plane" 
+           class={`block py-2 pl-2 pr-4 hover:bg-red-100 hover:rounded-md flex items-center gap-2 ${isActive('/division/racing-plane') ? 'bg-red-100 font-bold text-red-700 rounded-md' : ''}`}>
+           <img src="/images/elements/1.png" alt="Racing Plane Icon" class="w-5 h-5" loading="lazy">Racing Plane
+        </a>
+        <a href="/division/fixed-wing" 
+           class={`block py-2 pl-2 pr-4 hover:bg-red-100 hover:rounded-md flex items-center gap-2 ${isActive('/division/fixed-wing') ? 'bg-red-100 font-bold text-red-700 rounded-md' : ''}`}>
+           <img src="/images/elements/2.png" alt="Fixed Wing Icon" class="w-5 h-5" loading="lazy">Fixed Wing
+        </a>
+        <a href="/division/management" 
+           class={`block py-2 pl-2 pr-4 hover:bg-red-100 hover:rounded-md flex items-center gap-2 ${isActive('/division/management') ? 'bg-red-100 font-bold text-red-700 rounded-md' : ''}`}>
+           <img src="/images/elements/3.png" alt="Manager Icon" class="w-5 h-5" loading="lazy">Management
+        </a>
+    </div>
+</div>
+
+<script>
+    const mobileDivisionBtn = document.getElementById('mobile-division-btn');
+    const mobileDivisionMenu = document.getElementById('mobile-division-menu');
+    const divisionChevron = mobileDivisionBtn?.querySelector('i');
+
+    mobileDivisionBtn?.addEventListener('click', () => {
+        const isHidden = mobileDivisionMenu?.classList.contains('hidden');
+        
+        if (isHidden) {
+            mobileDivisionMenu?.classList.remove('hidden');
+            divisionChevron?.classList.add('rotate-180');
+        } else {
+            mobileDivisionMenu?.classList.add('hidden');
+            divisionChevron?.classList.remove('rotate-180');
+        }
+    });
+</script>

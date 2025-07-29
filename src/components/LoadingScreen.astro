@@ -1,0 +1,166 @@
+<div id="loading-screen" class="loading-screen">
+    <div class="loading-container">
+        <div class="loading-logo">
+            <img src="/icon/biantara.png" alt="Logo Biantara UAV Universitas Jenderal Soedirman" class="logo-shake"/>
+        </div>
+        
+        <div class="loading-bar">
+            <div class="loading-bar-fill" id="loading-bar-fill"></div>
+        </div>
+    </div>
+</div>
+
+<style>
+    .loading-screen {
+        position: fixed;
+        inset: 0;
+        background: linear-gradient(135deg, #1a1a1a 0%, #2d2d2d 50%, #1a1a1a 100%);
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        z-index: 9999;
+        transition: opacity 0.5s ease-out, visibility 0.5s ease-out;;
+    }
+
+    .loading-screen.fade-out {
+        opacity: 0;
+        visibility: hidden;
+    }
+
+    .loading-container {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        width: 80%;
+        max-width: 500px;
+    }
+
+    .loading-logo {
+        margin-right: 40px;
+    }
+
+    .logo-shake {
+        width: 85px;
+        height: 85px;
+        animation: shake 0.4s ease-in-out infinite alternate;
+        filter: drop-shadow(0 0 10px rgba(220, 38, 38, 0.5));
+    }
+
+    @keyframes shake {
+        0% { transform: translateX(0) rotate(-2deg); }
+        10% { transform: translateX(-5px) rotate(2deg); }
+        20% { transform: translateX(4px) rotate(-2deg); }
+        30% { transform: translateX(-4px) rotate(1deg); }
+        40% { transform: translateX(3px) rotate(-1deg); }
+        50% { transform: translateX(-3px) rotate(1deg); }
+        60% { transform: translateX(2px) rotate(-1deg); }
+        70% { transform: translateX(-2px) rotate(1deg); }
+        80% { transform: translateX(1px) rotate(-1deg); }
+        90% { transform: translateX(-1px) rotate(1deg); }
+        100% { transform: translateX(0) rotate(0deg); }
+    }
+
+    .loading-bar {
+        flex-grow: 1;
+        height: 8px;
+        background-color: rgba(255, 255, 255, 0.2);
+        border-radius: 4px;
+        overflow: hidden;
+        box-shadow: 0 0 10px rgba(0, 0, 0, 0.3);
+    }
+
+    .loading-bar-fill {
+        height: 100%;
+        background: linear-gradient(90deg, #dc2626, #ef4444, #f87171);
+        border-radius: 4px;
+        width: 0%;
+        transition: width 0.3s ease;
+        box-shadow: 0 0 15px rgba(220, 38, 38, 0.7);
+    }
+
+    #main-content {
+        opacity: 0;
+        transition: opacity 0.5s ease-in;
+    }
+
+    #main-content.show {
+        opacity: 1;
+    }
+
+    @media (max-width: 768px) {
+        .loading-container {
+            width: 90%;
+            flex-direction: column;
+        }
+
+        .loading-logo {
+            margin-right: 0;
+            margin-bottom: 20px;
+        }
+
+        .loading-bar {
+            width: 100%;
+        }
+        
+        .logo-shake {
+            width: 50px;
+            height: 50px;
+        }
+    }
+</style>
+
+<script>
+    function initLoadingScreen() {
+        const loadingScreen = document.getElementById('loading-screen');
+        const mainContent = document.getElementById('main-content');
+        const loadingBarFill = document.getElementById('loading-bar-fill');
+        
+        if (!loadingScreen || !loadingBarFill) {
+            console.warn('Loading screen elements not found');
+            return;
+        }
+        
+        document.body.style.overflow = 'hidden';
+        
+        let progress = 0;
+        const loadingDuration = 1500;
+        const updateInterval = 30;
+        const increment = (100 / (loadingDuration / updateInterval));
+        
+        const progressInterval = setInterval(() => {
+            progress += increment;
+            
+            if (progress >= 100) {
+                progress = 100;
+                clearInterval(progressInterval);
+                setTimeout(() => hideLoadingScreen(), 200);
+            }
+            
+            loadingBarFill.style.width = progress + '%';
+        }, updateInterval);
+        
+        function hideLoadingScreen() {
+            const loadingScreen = document.getElementById('loading-screen');
+            if (loadingScreen) {
+                loadingScreen.classList.add('fade-out');
+                
+                setTimeout(() => {
+                    if (mainContent) {
+                        mainContent.classList.add('show');
+                    }
+                    
+                    setTimeout(() => {
+                        loadingScreen.style.display = 'none';
+                        document.body.style.overflow = 'auto';
+                    }, 500);
+                }, 200);
+            }
+        }
+    }
+    
+    if (document.readyState === 'loading') {
+        document.addEventListener('DOMContentLoaded', initLoadingScreen);
+    } else {
+        initLoadingScreen();
+    }
+</script>

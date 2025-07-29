@@ -1,0 +1,76 @@
+---
+interface Props {
+    currentPath: string;
+}
+
+const { currentPath } = Astro.props;
+
+function isActive(path: string): boolean {
+    return currentPath === path;
+}
+---
+
+<div class="relative">
+    <button id="division-button" class="text-lg flex items-center hover:text-black transition-colors">
+        Division
+        <svg id="division-chevron" class="ml-2 w-4 h-4 transform transition-transform duration-300" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="3" d="M19 9l-7 7-7-7"></path>
+        </svg>
+    </button>
+    
+    <div id="division-dropdown" class="absolute left-0 mt-2 w-44 bg-white text-gray-800 rounded-lg shadow-lg hidden">
+        <a href="/division/racing-plane" 
+           class={`block px-4 py-2 hover:bg-red-100 hover:rounded-md flex items-center gap-2 ${isActive('/division/racing-plane') ? 'bg-red-100 font-bold text-black rounded-md' : ''}`}>
+           <img src="/images/elements/1.png" alt="Racing Plane Icon" class="w-5 h-5" loading="lazy">Racing Plane
+        </a>
+        <a href="/division/fixed-wing" 
+           class={`block px-4 py-2 hover:bg-red-100 hover:rounded-md flex items-center gap-2 ${isActive('/division/fixed-wing') ? 'bg-red-100 font-bold text-black rounded-md' : ''}`}>
+           <img src="/images/elements/2.png" alt="Fixed Wing Icon" class="w-5 h-5" loading="lazy">Fixed Wing
+        </a>
+        <a href="/division/management" 
+           class={`block px-4 py-2 hover:bg-red-100 hover:rounded-md flex items-center gap-2 ${isActive('/division/management') ? 'bg-red-100 font-bold text-black rounded-md' : ''}`}>
+           <img src="/images/elements/3.png" alt="Manager Icon" class="w-5 h-5" loading="lazy">Management
+        </a>
+    </div>
+</div>
+
+<script>
+    document.addEventListener('DOMContentLoaded', function() {
+        document.addEventListener('click', function(e) {
+            const target = e.target as HTMLElement;
+            
+            const divisionBtn = target.closest('#division-button');
+            if (divisionBtn) {
+                e.preventDefault();
+                
+                const divisionDropdown = document.getElementById('division-dropdown');
+                const divisionChevron = document.getElementById('division-chevron');
+                
+                if (divisionDropdown && divisionChevron) {
+                    const isHidden = divisionDropdown.classList.contains('hidden');
+                    
+                    if (isHidden) {
+                        divisionDropdown.classList.remove('hidden');
+                        divisionChevron.classList.add('rotate-180');
+                    } else {
+                        divisionDropdown.classList.add('hidden');
+                        divisionChevron.classList.remove('rotate-180');
+                    }
+                }
+                return;
+            }
+            
+            const divisionDropdown = document.getElementById('division-dropdown');
+            const divisionChevron = document.getElementById('division-chevron');
+            const clickedInsideDropdown = target.closest('#division-dropdown');
+            
+            if (divisionDropdown && divisionChevron && !clickedInsideDropdown) {
+                const wasVisible = !divisionDropdown.classList.contains('hidden');
+                if (wasVisible) {
+                    divisionDropdown.classList.add('hidden');
+                    divisionChevron.classList.remove('rotate-180');
+                }
+            }
+        });
+    });
+</script>

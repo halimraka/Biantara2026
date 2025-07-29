@@ -1,0 +1,357 @@
+---
+import { Image } from "astro:assets";
+import BodyLayout from "../layouts/BodyLayout.astro";
+import Showcase from "../assets/images/pict/showcase.png"
+import "../styles/global.css";
+const pageTitle = "Home";
+const timelineImages = Object.values(import.meta.glob('../assets/images/pict/*.{jpg,png,webp}', { eager: true })) as any[]
+const imageMap = {
+  2023: timelineImages.find(img => img.default.src.includes('2023')),
+  2024: timelineImages.find(img => img.default.src.includes('2024')),
+  2025: timelineImages.find(img => img.default.src.includes('2025')),
+  "gallery1": timelineImages.find(img => img.default.src.includes('gallery1')),
+  "gallery2": timelineImages.find(img => img.default.src.includes('gallery2')),
+  "gallery3": timelineImages.find(img => img.default.src.includes('gallery3')),
+}
+---
+
+<BodyLayout pageTitle={pageTitle}>
+    <section class="relative min-h-screen flex items-center justify-center overflow-hidden pt-20">
+        <div class="absolute inset-0 z-0">
+            <img src="/images/bg/unsoed.webp" alt="Universitas Jenderal Soedirman" class="w-full h-full object-cover" loading="eager">
+            <div class="absolute inset-0 mt-0 ml-0 w-full h-full" style="background-color: rgba(0, 0, 0, 0.6);"></div>
+        </div>
+        <div class="container mx-auto px-4 text-center relative z-10">
+            <h1 class="text-4xl md:text-6xl lg:text-8xl font-bold mb-4 text-white leading-tight">
+                Welcome To Biantara Unsoed
+            </h1>
+            <p class="text-xl md:text-2xl lg:text-3xl max-w-2xl mx-auto text-white mb-8">
+                Advancing UAV Technology Through Innovation and Excellence
+            </p>
+        </div>
+    </section>
+
+    <section class="bg-white py-16 min-h-screen flex items-center">
+        <div class="container mx-auto px-4">
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-8 md:gap-12 items-center">
+                <div>
+                    <div class="relative inline-block mx-auto text-center mt-4 md:mt-8">
+                        <img src="/images/elements/line3.webp" alt="" class="absolute -top-8 md:-top-12 w-44 md:w-72 h-auto pointer-events-none select-none" loading="lazy">
+                        <h2 class="text-3xl md:text-5xl font-bold text-gray-800 flex items-center justify-center relative z-10">What Drives Us</h2>
+                    </div>
+                    <div class="space-y-8">
+                        <p class="text-lg md:text-xl leading-normal text-gray-700 mt-12 md:mt-18">The name “<strong>Biantara</strong>” is derived from the words “<strong>Bird</strong>” and “<strong>Nusantara</strong>,” representing <strong>a mechanical bird created by Indonesian youth.</strong> It reflects our mission to fly across the archipelago, while promoting innovation, precision, and national pride through UAV technology.</p>
+                        <p class="text-lg md:text-xl leading-normal text-gray-700">Biantara was established to participate in the Indonesian Flying Robot Contest (KRTI). We are a team of students from Universitas Jenderal Soedirman who share a strong passion for unmanned aerial technology and autonomous systems.</p>
+                        
+                        <div class="grid grid-cols-3 gap-6 mt-8">
+                            <div class="text-center">
+                                <div class="text-3xl font-bold text-red-600 mb-2">2022</div>
+                                <div class="text-gray-600">Founded</div>
+                            </div>
+                            <div class="text-center">
+                                <div class="text-3xl font-bold text-red-600 mb-2">30</div>
+                                <div class="text-gray-600">Active Members</div>
+                            </div>
+                            <div class="text-center">
+                                <div class="text-3xl font-bold text-red-600 mb-2">2</div>
+                                <div class="text-gray-600">Competitions</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="flex justify-center lg:justify-end mt-6 md:mt-0">
+                    <Image src={Showcase} alt="Biantara UAV Universitas Jenderal Soedirman" class="w-80 md:w-96 object-cover" loading="lazy" data-aos="fade-down" data-aos-duration="1000" data-aos-offset="150" />
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="section-bg py-16">
+        <div class="container mx-auto px-4">
+            <div class="flex flex-col items-center justify-center mb-2">
+                <h2 class="text-3xl md:text-4xl font-bold text-center text-gray-800">Our Divisions</h2>
+                <img src="/images/elements/line.webp" alt="" class="w-48 md:w-72 h-auto -mt-2" loading="lazy">
+            </div>
+            <h3 class="text-xl font-normal text-center mb-12 text-gray-800">We are organized into two key divisions:</h3>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-12 mb-12 mt-4">
+                <div class="flex flex-col items-center" data-aos="fade-down" data-aos-duration="1000">
+                    <img src="/icon/rp.webp" alt="Racing Plane Biantara Unsoed" class="w-48 h-48 mx-auto rounded-full mb-4 object-cover border-4 border-red-100" loading="lazy">
+                    <h4 class="mt-2 text-2xl font-semibold text-black duration-300">Racing Plane Division</h4>
+                </div>
+                <div class="flex flex-col items-center" data-aos="fade-down" data-aos-duration="1000" data-aos-delay="100">
+                    <img src="/icon/fw.webp" alt="Fixed Wing Biantara Unsoed" class="w-48 h-48 mx-auto rounded-full mb-4 object-cover border-4 border-red-100" loading="lazy">
+                    <h4 class="mt-2 text-2xl font-semibold text-black duration-300">Fixed Wing Division</h4>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="min-h-screen flex items-center timeline">
+        <div class="container mx-auto px-2 sm:px-4">
+            <div class="text-center mb-14">
+                <h2 class="text-3xl md:text-4xl font-bold text-white mb-4">Our Journey</h2>
+                <p class="text-xl text-red-100 max-w-2xl mx-auto">
+                    From humble beginnings to remarkable achievements in UAV technology
+                </p>
+            </div>
+
+            <div class="relative">
+                <div class="absolute top-1/2 left-0 right-0 h-1 bg-red-300 transform -translate-y-1/2 hidden lg:block"></div>
+
+                <div class="flex flex-col lg:flex-row lg:justify-between lg:items-center space-y-8 lg:space-y-0 lg:space-x-4">
+                    <div class="flex-1 group">
+                        <div class="relative">
+                            <div class="bg-white rounded-2xl p-6 shadow-xl hover:shadow-2xl transition-all duration-300 hover:-translate-y-2 lg:mb-16">
+                                <div class="relative overflow-hidden rounded-xl mb-4">
+                                    <img src="icon/biantara.png" alt="Biantara Establishment" class="w-full h-48 object-cover" loading="lazy">
+                                    <div class="absolute top-4 right-4 bg-red-600 text-white font-bold px-3 py-1 rounded-full text-sm">
+                                        2022
+                                    </div>
+                                </div>
+                                <h3 class="text-xl font-bold text-gray-800 mb-2">Foundation</h3>
+                                <p class="text-gray-600 text-sm leading-relaxed">
+                                    Team officially established for UAV research and KRTI preparation with passionate students
+                                </p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="flex-1 group">
+                        <div class="relative">
+                            <div class="bg-white rounded-2xl p-6 shadow-xl hover:shadow-2xl transition-all duration-300 hover:-translate-y-2 lg:mt-16">
+                                <div class="relative overflow-hidden rounded-xl mb-4">
+                                    <Image src={imageMap[2023]?.default} alt="Biantara Debut in KRTI" loading="lazy" />
+                                    <div class="absolute top-4 right-4 bg-red-600 text-white font-bold px-3 py-1 rounded-full text-sm">
+                                        2023
+                                    </div>
+                                </div>
+                                <h3 class="text-xl font-bold text-gray-800 mb-2">First Competition</h3>
+                                <p class="text-gray-600 text-sm leading-relaxed">
+                                    Debut in KRTI with outstanding performance, achieving 3rd place in our first competition
+                                </p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="flex-1 group">
+                        <div class="relative">
+                            <div class="bg-white rounded-2xl p-6 shadow-xl hover:shadow-2xl transition-all duration-300 hover:-translate-y-2 lg:mb-16">
+                                <div class="relative overflow-hidden rounded-xl mb-4">
+                                    <Image src={imageMap[2024]?.default} alt="Biantara Challenging Competition" loading="lazy" />
+                                    <div class="absolute top-4 right-4 bg-red-600 text-white font-bold px-3 py-1 rounded-full text-sm">
+                                        2024
+                                    </div>
+                                </div>
+                                <h3 class="text-xl font-bold text-gray-800 mb-2">Technical Growth</h3>
+                                <p class="text-gray-600 text-sm leading-relaxed">
+                                    Reached KRTI semifinals with significant technical progress and innovation breakthroughs
+                                </p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="flex-1 group">
+                        <div class="relative">
+                            <div class="bg-white rounded-2xl p-6 shadow-xl hover:shadow-2xl transition-all duration-300 hover:-translate-y-2 lg:mt-16">
+                                <div class="relative overflow-hidden rounded-xl mb-4">
+                                    <Image src={imageMap[2025]?.default} alt="Biantara Looking Ahead" loading="lazy" />
+                                    <div class="absolute top-4 right-4 bg-red-600 text-white font-bold px-3 py-1 rounded-full text-sm">
+                                        2025
+                                    </div>
+                                    <div class="absolute top-4 left-4 bg-yellow-400 text-gray-800 font-bold px-2 py-1 rounded-full text-xs">
+                                        CURRENT
+                                    </div>
+                                </div>
+                                <h3 class="text-xl font-bold text-gray-800 mb-2">Future Vision</h3>
+                                <p class="text-gray-600 text-sm leading-relaxed">
+                                    Ready for new challenges and greater achievements in UAV technology and competitions
+                                </p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="section-bg py-16">
+        <div class="container mx-auto px-4 text-center">
+            <h2 class="text-3xl font-bold mb-6" data-aos="fade-up" data-aos-duration="1000">KRTI 2025 is Coming!</h2>
+            <p class="text-xl max-w-3xl mx-auto mb-8" data-aos="fade-up" data-aos-delay="200" data-aos-duration="1000">Our preparation for KRTI 2025 is currently underway. Support our team as we strive for excellence and outstanding achievement!</p>
+
+            <div class="flex flex-wrap justify-center gap-4 mb-8" data-aos="fade-up" data-aos-delay="300" data-aos-duration="1000">
+            <div class="bg-red-600 text-white p-6 rounded-lg shadow-lg w-24 flex flex-col items-center justify-center">
+                <div id="countdown-days" class="text-4xl font-bold">00</div>
+                <div class="text-sm text-center">Days</div>
+            </div>
+            <div class="bg-red-600 text-white p-6 rounded-lg shadow-lg w-24 flex flex-col items-center justify-center">
+                <div id="countdown-hours" class="text-4xl font-bold">00</div>
+                <div class="text-sm text-center">Hours</div>
+            </div>
+            <div class="bg-red-600 text-white p-6 rounded-lg shadow-lg w-24 flex flex-col items-center justify-center">
+                <div id="countdown-minutes" class="text-4xl font-bold">00</div>
+                <div class="text-sm text-center">Minutes</div>
+            </div>
+            <div class="bg-red-600 text-white p-6 rounded-lg shadow-lg w-24 flex flex-col items-center justify-center">
+                <div id="countdown-seconds" class="text-4xl font-bold">00</div>
+                <div class="text-sm text-center">Seconds</div>
+            </div>
+            </div>
+            
+            <a href="https://kemdiktisaintek.go.id/pengumuman/pendidikan-tinggi/panduan-krti-2025/" target="_blank" class="inline-block bg-red-600 hover:bg-red-700 text-white px-8 py-3 rounded-full font-bold transition-all duration-300 hover:shadow-lg transform hover:-translate-y-1" data-aos="fade-up" data-aos-delay="400" data-aos-duration="1000">
+            See Full Event Info
+            </a>
+        </div>
+    </section>
+
+    <section class="bg-white py-16">
+        <div class="container mx-auto px-4">
+            <div class="flex flex-col items-center justify-center mb-2">
+                <h2 class="text-3xl md:text-4xl font-bold text-center text-gray-800">Gallery</h2>
+                <img src="images/elements/line5.png" alt="" class="w-32 md:w-44 h-auto -mt-12 md:-mt-16" loading="lazy">
+            </div>
+            <div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-8 justify-items-center">
+                <div class="px-4 flex justify-center">
+                    <Image src={imageMap["gallery1"]?.default} alt="Our System UV Maiden Flight" class="shadow-md mb-2" loading="lazy" data-aos="fade-right" data-aos-duration="1000" />
+                </div>
+                <div class="px-4 flex justify-center">
+                    <Image src={imageMap["gallery2"]?.default} alt="Biantara Holiday" class="shadow-md mb-2" loading="lazy" data-aos="fade-right" data-aos-delay="200" data-aos-duration="1000" />
+                </div>
+                <div class="px-4 justify-center">
+                    <Image src={imageMap["gallery3"]?.default} alt="Biantara Visit to Bengawan UV" class="shadow-md mb-2" loading="lazy" data-aos="fade-right" data-aos-delay="400" data-aos-duration="1000" />
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="section-bg py-16">
+        <div class="container mx-auto px-4">
+            <h2 class="text-3xl font-bold text-center mb-12">Frequently Asked Questions</h2>
+
+            <div class="max-w-4xl mx-auto grid grid-cols-1 md:grid-cols-2 gap-6 items-start">
+                <div class="bg-white rounded-lg overflow-hidden">
+                    <button class="faq-toggle w-full flex items-center justify-between p-4 text-left font-semibold hover:bg-gray-200 transition-colors">
+                        <span>What is the primary operational base of Biantara UAV Unsoed?</span>
+                        <i class="fas fa-chevron-down text-red-600 transform transition-transform duration-300"></i>
+                    </button>
+                    <div class="faq-content hidden p-4 pt-0 text-gray-700">
+                        <p>Biantara UAV Unsoed carries out its core research, development, and flight-testing activities at the Faculty of Engineering, Universitas Jenderal Soedirman in Purbalingga, Central Java.</p>
+                    </div>
+                </div>
+                
+                <div class="bg-white rounded-lg overflow-hidden">
+                    <button class="faq-toggle w-full flex items-center justify-between p-4 text-left font-semibold hover:bg-gray-200 transition-colors">
+                        <span>What divisions are available in Biantara?</span>
+                        <i class="fas fa-chevron-down text-red-600 transform transition-transform duration-300"></i>
+                    </button>
+                    <div class="faq-content hidden p-4 pt-0 text-gray-700">
+                        <p>Biantara consists of several subdivisions:</p>
+                        <ul class="list-disc pl-5 mt-2 space-y-1">
+                            <li>Mechanic Subdivision</li>
+                            <li>Electronic Subdivision</li>
+                            <li>System Subdivision</li>
+                            <li>Manager Subdivision</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <div class="bg-white rounded-lg overflow-hidden">
+                    <button class="faq-toggle w-full flex items-center justify-between p-4 text-left font-semibold hover:bg-gray-200 transition-colors">
+                        <span>What roles do each of Biantara's subdivisions play?</span>
+                        <i class="fas fa-chevron-down text-red-600 transform transition-transform duration-300"></i>
+                    </button>
+                    <div class="faq-content hidden p-4 pt-0 text-gray-700">
+                        <p>
+                        Each subdivision in Biantara UAV Unsoed plays a unique role in supporting the organization's mission:
+                        </p>
+                        <ul class="list-disc pl-5 mt-2 space-y-1">
+                        <li><strong>Mechanic Subdivision</strong> focuses on the design, manufacture, and maintenance of UAV structures and airframes.</li>
+                        <li><strong>Electronics Subdivision</strong> is responsible for integrating sensors, power systems, wire, and electronic components.</li>
+                        <li><strong>System Subdivision</strong> handles software development, flight control systems, and autonomous navigation.</li>
+                        <li><strong>Manager Subdivision</strong> manages administrative tasks, public relations, and funding.</li>
+                        </ul>
+                    </div>
+                </div>
+                
+                <div class="bg-white rounded-lg overflow-hidden">
+                    <button class="faq-toggle w-full flex items-center justify-between p-4 text-left font-semibold hover:bg-gray-200 transition-colors">
+                        <span>What UAVs has Biantara developed?</span>
+                        <i class="fas fa-chevron-down text-red-600 transform transition-transform duration-300"></i>
+                    </button>
+                    <div class="faq-content hidden p-4 pt-0 text-gray-700">
+                        <p>We have developed several UAV prototypes for competitions, including racing planes and fixed-wing aircraft. Our current fleet are named Garuda and Bathara.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="bg-white py-16">
+        <div class="container mx-auto px-4">
+            <div class="text-center mb-12">
+                <div class="flex flex-col items-center justify-center mb-6">
+                    <h2 class="text-3xl md:text-4xl font-bold text-center text-gray-800">Our Partner</h2>
+                    <img src="images/elements/line.webp" alt="" class="w-48 md:w-72 h-auto -mt-2" loading="lazy">
+                </div>
+                <p class="text-xl text-gray-600 max-w-2xl mx-auto mt-4">
+                    We are proud to collaborate with leading organizations that support our mission in advancing UAV technology
+                </p>
+            </div>
+
+            <div class="mb-16">
+                <div class="flex justify-center mb-8">
+                    <img src="images/partner/cuav.png" alt="CUAV" loading="lazy" class="sponsor h-24 object-contain" data-aos="fade-up" data-aos-duration="1200" data-aos-offset="300">
+                </div>
+                
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-8 items-center justify-items-center max-w-2xl mx-auto">
+                    <img src="images/partner/rumahjasacnc.png" alt="Rumah Jasa CNC" loading="lazy" class="sponsor h-16 object-contain" data-aos="fade-up" data-aos-duration="1200" data-aos-offset="300">
+                    <img src="images/partner/sewunindokonsultan.png" alt="Sewu Nindo Konsultan" loading="lazy" class="sponsor h-16 object-contain" data-aos="fade-up" data-aos-duration="1200" data-aos-offset="300">
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <script>
+        const countDownDate = new Date("Nov 17, 2025 00:00:00").getTime();
+        
+        const x = setInterval(function() {
+        const now = new Date().getTime();
+        
+        const distance = countDownDate - now;
+        
+        const days = Math.floor(distance / (1000 * 60 * 60 * 24));
+        const hours = Math.floor((distance % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+        const minutes = Math.floor((distance % (1000 * 60 * 60)) / (1000 * 60));
+        const seconds = Math.floor((distance % (1000 * 60)) / 1000);
+        document.getElementById("countdown-days").innerHTML = days.toString().padStart(2, '0');
+        document.getElementById("countdown-hours").innerHTML = hours.toString().padStart(2, '0');
+        document.getElementById("countdown-minutes").innerHTML = minutes.toString().padStart(2, '0');
+        document.getElementById("countdown-seconds").innerHTML = seconds.toString().padStart(2, '0');
+        
+        if (distance < 0) {
+            clearInterval(x);
+            document.getElementById("countdown-days").innerHTML = "00";
+            document.getElementById("countdown-hours").innerHTML = "00";
+            document.getElementById("countdown-minutes").innerHTML = "00";
+            document.getElementById("countdown-seconds").innerHTML = "00";
+        }
+        }, 1000);
+
+        document.querySelectorAll('.faq-toggle').forEach(function(btn) {
+            btn.addEventListener('click', function() {
+                const content = btn.nextElementSibling;
+                const icon = btn.querySelector('i');
+                const isOpen = !content.classList.contains('hidden');
+
+                if (!isOpen) {
+                    content.classList.remove('hidden');
+                    if (icon) icon.classList.add('rotate-180');
+                } else {
+                    content.classList.add('hidden');
+                    if (icon) icon.classList.remove('rotate-180');
+                }
+            });
+        });
+    </script>
+</BodyLayout>
