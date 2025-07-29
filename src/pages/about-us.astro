@@ -1,7 +1,7 @@
 ---
 import { Image } from "astro:assets";
 import BodyLayout from "../layouts/BodyLayout.astro";
-import "../styles/global.css";
+
 const pageTitle = "About Us";
 const mediaImages = Object.values(import.meta.glob('../assets/images/media/*.{jpg,jpeg,webp}', { eager: true })) as any[]
 const imageMap = {
@@ -245,6 +245,61 @@ const imageMap = {
                                 <div class="bg-gray-800 rounded-3xl p-8 shadow-2xl">
                                     <div class="aspect-video bg-gradient-to-br from-gray-700 to-gray-900 rounded-2xl mb-6 flex items-center justify-center overflow-hidden">
                                         <model-viewer 
+                                            src="/models/bathara.glb" 
+                                            alt="New Aircraft 3D Model" 
+                                            auto-rotate 
+                                            auto-rotate-delay="0"
+                                            camera-controls 
+                                            shadow-intensity="1"
+                                            environment-image="neutral"
+                                            interaction-prompt="none"
+                                            camera-orbit="30deg 75deg 5m"
+                                            class="w-full h-full rounded-2xl"
+                                            style="background-color: transparent;"
+                                            loading="eager">
+                                        </model-viewer>
+                                    </div>
+                                    <div class="grid md:grid-cols-2 gap-8">
+                                        <div>
+                                            <h3 class="text-2xl font-bold text-white mb-2">Fixed Wing</h3>
+                                            <h2 class="text-lg font-semibold text-white mb-4">Bathara</h2>
+                                            <p class="text-gray-300 mb-6 leading-relaxed">
+                                                Next-generation fixed-wing aircraft with enhanced aerodynamics and advanced flight control systems.
+                                            </p>
+                                        </div>
+                                        <div class="bg-gray-700 rounded-xl p-6">
+                                            <h4 class="text-lg font-semibold text-white mb-4">Specifications</h4>
+                                            <div class="space-y-3 text-sm">
+                                                <div class="flex justify-between">
+                                                    <span class="text-gray-300">Wingspan:</span>
+                                                    <span class="text-white font-medium">1.4m</span>
+                                                </div>
+                                                <div class="flex justify-between">
+                                                    <span class="text-gray-300">Weight:</span>
+                                                    <span class="text-white font-medium">3.1kg</span>
+                                                </div>
+                                                <div class="flex justify-between">
+                                                    <span class="text-gray-300">Max Speed:</span>
+                                                    <span class="text-white font-medium">160 km/h</span>
+                                                </div>
+                                                <div class="flex justify-between">
+                                                    <span class="text-gray-300">Flight Time:</span>
+                                                    <span class="text-white font-medium">5 minutes</span>
+                                                </div>
+                                                <div class="flex justify-between">
+                                                    <span class="text-gray-300">Material:</span>
+                                                    <span class="text-white font-medium">Carbon Fiber</span>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="w-full flex-shrink-0 px-4">
+                                <div class="bg-gray-800 rounded-3xl p-8 shadow-2xl">
+                                    <div class="aspect-video bg-gradient-to-br from-gray-700 to-gray-900 rounded-2xl mb-6 flex items-center justify-center overflow-hidden">
+                                        <model-viewer 
                                             src="/models/gen3secret.glb" 
                                             alt="Fixed Wing 3D Model" 
                                             auto-rotate 
@@ -358,6 +413,7 @@ const imageMap = {
                         <button class="indicator w-3 h-3 rounded-full bg-gray-600 hover:bg-red-400 transition-all duration-300 hover:scale-125" data-slide="0"></button>
                         <button class="indicator w-3 h-3 rounded-full bg-gray-600 hover:bg-red-400 transition-all duration-300 hover:scale-125" data-slide="1"></button>
                         <button class="indicator w-3 h-3 rounded-full bg-gray-600 hover:bg-red-400 transition-all duration-300 hover:scale-125" data-slide="2"></button>
+                        <button class="indicator w-3 h-3 rounded-full bg-gray-600 hover:bg-red-400 transition-all duration-300 hover:scale-125" data-slide="3"></button>
                     </div>
                 </div>
             </div>
@@ -437,8 +493,8 @@ const imageMap = {
         const indicators = document.querySelectorAll('.indicator');
         
         let currentSlide = 1;
-        const totalSlides = 3;
-        const totalSlidesWithClones = 5;
+        const totalSlides = 4;
+        const totalSlidesWithClones = 6;
         
         function initSlider() {
             if (!sliderContainer) return;

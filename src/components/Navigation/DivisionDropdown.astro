@@ -1,13 +1,9 @@
 ---
-interface Props {
-    currentPath: string;
-}
+import { isActive, type NavigationProps } from '../../utils/navigation';
+
+interface Props extends NavigationProps {}
 
 const { currentPath } = Astro.props;
-
-function isActive(path: string): boolean {
-    return currentPath === path;
-}
 ---
 
 <div class="relative">
@@ -18,17 +14,17 @@ function isActive(path: string): boolean {
         </svg>
     </button>
     
-    <div id="division-dropdown" class="absolute left-0 mt-2 w-44 bg-white text-gray-800 rounded-lg shadow-lg hidden">
+    <div id="division-dropdown" class="absolute left-0 w-50 bg-white text-gray-800 rounded-lg shadow-lg hidden">
         <a href="/division/racing-plane" 
-           class={`block px-4 py-2 hover:bg-red-100 hover:rounded-md flex items-center gap-2 ${isActive('/division/racing-plane') ? 'bg-red-100 font-bold text-black rounded-md' : ''}`}>
+           class={`mt-2 mx-2 block px-4 py-2 hover:bg-red-100 hover:rounded-lg hover:mx-2 hover:mt-2 flex items-center gap-2 ${isActive(currentPath, '/division/racing-plane') ? 'bg-red-100 font-bold rounded-lg mx-2 mt-2' : ''}`}>
            <img src="/images/elements/1.png" alt="Racing Plane Icon" class="w-5 h-5" loading="lazy">Racing Plane
         </a>
         <a href="/division/fixed-wing" 
-           class={`block px-4 py-2 hover:bg-red-100 hover:rounded-md flex items-center gap-2 ${isActive('/division/fixed-wing') ? 'bg-red-100 font-bold text-black rounded-md' : ''}`}>
+           class={`mx-2 block px-4 py-2 hover:bg-red-100 hover:rounded-lg hover:mx-2 flex items-center gap-2 ${isActive(currentPath, '/division/fixed-wing') ? 'bg-red-100 font-bold rounded-lg mx-2' : ''}`}>
            <img src="/images/elements/2.png" alt="Fixed Wing Icon" class="w-5 h-5" loading="lazy">Fixed Wing
         </a>
         <a href="/division/management" 
-           class={`block px-4 py-2 hover:bg-red-100 hover:rounded-md flex items-center gap-2 ${isActive('/division/management') ? 'bg-red-100 font-bold text-black rounded-md' : ''}`}>
+           class={`mb-2 mx-2 block px-4 py-2 hover:bg-red-100 hover:rounded-lg hover:mx-2 hover:mb-2 flex items-center gap-2 ${isActive(currentPath, '/division/management') ? 'bg-red-100 font-bold rounded-lg mx-2 mb-2' : ''}`}>
            <img src="/images/elements/3.png" alt="Manager Icon" class="w-5 h-5" loading="lazy">Management
         </a>
     </div>

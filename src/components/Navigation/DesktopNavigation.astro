@@ -1,21 +1,15 @@
 ---
 import DivisionDropdown from './DivisionDropdown.astro';
+import { isActive, type NavigationProps } from '../../utils/navigation';
 
-interface Props {
-    currentPath: string;
-}
+interface Props extends NavigationProps {}
 
 const { currentPath } = Astro.props;
-
-// Check if current page is active
-function isActive(path: string): boolean {
-    return currentPath === path;
-}
 ---
 
 <nav class="hidden md:flex space-x-6 items-center -mr-6">
     <a href="/about-us" 
-       class={`text-lg hover:text-black transition-colors ${isActive('/about-us') ? 'font-bold text-white' : ''}`}>
+       class={`text-lg hover:text-black transition-colors ${isActive(currentPath, '/about-us') ? 'font-bold text-white' : ''}`}>
        About Us
     </a>
     <DivisionDropdown currentPath={currentPath} />

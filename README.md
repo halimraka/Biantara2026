@@ -17,11 +17,7 @@
 ## Biantara V.A2.1 - 07-06-2025
 
 ### Added
-- Added Vercel Web Analytics script 
-
-### Changed
-
-### Removed
+- Added Vercel Web Analytics script
 
 ## Biantara V.A3 - 09-06-2025
 
@@ -36,16 +32,10 @@
 - Changed description for "Our Division" section
 - Slight change on timeline section
 
-### Removed
-
 ## Biantara V.A3.1 - 09-06-2025
 
 ### Added
 - Added racing-plane.html
-
-### Changed
-
-### Removed
 
 ## Biantara V.A4.1 - 09-06-2025
 
@@ -59,8 +49,6 @@
 - Changed error.html
 - Changed directory for every images
 
-### Removed
-
 ## Biantara V.A5 - 29-06-2025
 
 ### Added
@@ -70,8 +58,6 @@
 ### Changed
 - Changed data-aos to either fade-up, fade-down, or fade-left 
 - Changed Racing Plane page
-
-### Removed
 
 ## Biantara V.A6 - 09-07-2025
 
@@ -109,10 +95,6 @@
 
 ## Biantara V.A7.1 - 23-07-2025
 
-### Added
-
-### Changed
-
 ### Removed
 - Removed media="print" onload="this.media='all'" for aos
 
@@ -136,8 +118,6 @@
 ### Changed
 - Major bug improvement
 
-### Removed
-
 ## Biantara V.A9 - 29-07-2025
 
 ### Added
@@ -148,4 +128,10 @@
 - CHANGED TO ASTRO BABYYYYY
 - Update README.md with latest changelog
 
-### Removed
+## Biantara V.A9.1 - 29-07-2025
+
+### Added
+- Added Bathara for 3d display
+
+### Changed
+- Changed area highlighted when hover on dropdown menu

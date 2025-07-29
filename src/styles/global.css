@@ -22,6 +22,15 @@ html, body {
   overflow-x: hidden;
 }
 
+/* Common Transitions */
+.transition-all {
+    transition: all 0.3s ease;
+}
+
+.transition-colors {
+    transition: color 0.3s ease, background-color 0.3s ease;
+}
+
 .header-bg,
 .footer-bg {
     background: linear-gradient(135deg, #ba0f0f 0%, #e73c3c 100%);
@@ -33,12 +42,6 @@ html, body {
 
 .section-bg {
     background: #f9fafb;
-    display: flex;
-    align-items: center;
-}
-
-.full-height-section {
-    min-height: 100vh;
     display: flex;
     align-items: center;
 }
@@ -59,14 +62,12 @@ html, body {
     background: linear-gradient(135deg, #dc2626 0%, #b91c1c 100%);
     box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.25);
     transition: all 0.3s ease;
+    width: 500px;
 }
 
 .red-card:hover {
     transform: translateY(-5px);
     box-shadow: 0 35px 60px -12px rgba(0, 0, 0, 0.4);
-}
-.font-bebas {
-  font-family: 'Bebas Neue', Arial, Helvetica, sans-serif;
 }
 
 .hover\:scale-105:hover {
@@ -85,10 +86,6 @@ html, body {
     box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.25);
 }
 
-.group:hover .group-hover\:border-red-300 {
-    border-color: #fca5a5;
-}
-
 .container {
     width: 100%;
     max-width: 1200px;
@@ -98,10 +95,6 @@ html, body {
 
 .text-red-600 {
     color: #dc2626;
-}
-
-.border-blue-700 {
-    border-color: #1d4ed8;
 }
 
 @media (max-width: 480px) {
@@ -116,10 +109,41 @@ html, body {
     .aircraft-left, .aircraft-right {
         width: 150px;
     }
+
+    .text-8xl {
+        font-size: 2.5rem;
+        line-height: 1.1;
+    }
+    
+    .text-6xl {
+        font-size: 2rem;
+        line-height: 1.1;
+    }
+    
+    .text-3xl {
+        font-size: 1.5rem;
+        line-height: 1.2;
+    }
+    
+    .timeline {
+        min-height: auto;
+        padding: 1.5rem 0.5rem;
+        gap: 2rem;
+    }
+    
+    .timeline .rounded-2xl {
+        margin-left: 0.5rem;
+        margin-right: 0.5rem;
+    }
+
+    .red-card {
+        min-width: 90vw !important;
+        max-width: 95vw !important;
+        width: 100% !important;
+    }
 }
 
 @media (max-width: 768px) {
-
     .text-8xl {
         font-size: 3rem;
         line-height: 1;
@@ -179,40 +203,6 @@ html, body {
         right: -30px;
         top: 50px;
     }
-
-    .red-card {
-        min-width: 90vw !important;
-        max-width: 95vw !important;
-        width: 100% !important;
-    }
-}
-
-@media (max-width: 640px) {
-    .text-8xl {
-        font-size: 2.5rem;
-        line-height: 1.1;
-    }
-    
-    .text-6xl {
-        font-size: 2rem;
-        line-height: 1.1;
-    }
-    
-    .text-3xl {
-        font-size: 1.5rem;
-        line-height: 1.2;
-    }
-    
-    .timeline {
-        min-height: auto;
-        padding: 1.5rem 0.5rem;
-        gap: 2rem;
-    }
-    
-    .timeline .rounded-2xl {
-        margin-left: 0.5rem;
-        margin-right: 0.5rem;
-    }
 }
 
 @media (max-width: 1024px) {
@@ -223,10 +213,6 @@ html, body {
     .lg\:mt-16 {
         margin-top: 0 !important;
     }
-}
-
-.transition-all {
-    transition: all 0.3s ease;
 }
 
 .content {
@@ -314,12 +300,6 @@ html, body {
 @keyframes floatRight {
     0%, 100% { transform: rotate(-15deg) scaleX(-1) translateY(0); }
     50% { transform: rotate(-15deg) scaleX(-1) translateY(-20px); }
-}
-
-.red-card {
-    min-width: 500px;
-    max-width: 500px;
-    width: 500px;
 }
 
 .sponsor{

@@ -1,13 +1,9 @@
 ---
-interface Props {
-    currentPath: string;
-}
+import { isActive, type NavigationProps } from '../../utils/navigation';
+
+interface Props extends NavigationProps {}
 
 const { currentPath } = Astro.props;
-
-function isActive(path: string): boolean {
-    return currentPath === path;
-}
 ---
 
 <div>
@@ -17,15 +13,15 @@ function isActive(path: string): boolean {
     </button>
     <div id="mobile-division-menu" class="hidden flex flex-col ml-4">
         <a href="/division/racing-plane" 
-           class={`block py-2 pl-2 pr-4 hover:bg-red-100 hover:rounded-md flex items-center gap-2 ${isActive('/division/racing-plane') ? 'bg-red-100 font-bold text-red-700 rounded-md' : ''}`}>
+           class={`block py-2 pl-2 pr-4 hover:bg-red-100 hover:rounded-md flex items-center gap-2 ${isActive(currentPath, '/division/racing-plane') ? 'bg-red-100 font-bold text-red-700 rounded-md' : ''}`}>
            <img src="/images/elements/1.png" alt="Racing Plane Icon" class="w-5 h-5" loading="lazy">Racing Plane
         </a>
         <a href="/division/fixed-wing" 
-           class={`block py-2 pl-2 pr-4 hover:bg-red-100 hover:rounded-md flex items-center gap-2 ${isActive('/division/fixed-wing') ? 'bg-red-100 font-bold text-red-700 rounded-md' : ''}`}>
+           class={`block py-2 pl-2 pr-4 hover:bg-red-100 hover:rounded-md flex items-center gap-2 ${isActive(currentPath, '/division/fixed-wing') ? 'bg-red-100 font-bold text-red-700 rounded-md' : ''}`}>
            <img src="/images/elements/2.png" alt="Fixed Wing Icon" class="w-5 h-5" loading="lazy">Fixed Wing
         </a>
         <a href="/division/management" 
-           class={`block py-2 pl-2 pr-4 hover:bg-red-100 hover:rounded-md flex items-center gap-2 ${isActive('/division/management') ? 'bg-red-100 font-bold text-red-700 rounded-md' : ''}`}>
+           class={`block py-2 pl-2 pr-4 hover:bg-red-100 hover:rounded-md flex items-center gap-2 ${isActive(currentPath, '/division/management') ? 'bg-red-100 font-bold text-red-700 rounded-md' : ''}`}>
            <img src="/images/elements/3.png" alt="Manager Icon" class="w-5 h-5" loading="lazy">Management
         </a>
     </div>

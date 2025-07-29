@@ -1,8 +1,8 @@
 ---
 import { Image } from "astro:assets";
 import BodyLayout from "../layouts/BodyLayout.astro";
-import Showcase from "../assets/images/pict/showcase.png"
-import "../styles/global.css";
+import Showcase from "../assets/images/pict/showcase.png";
+
 const pageTitle = "Home";
 const timelineImages = Object.values(import.meta.glob('../assets/images/pict/*.{jpg,png,webp}', { eager: true })) as any[]
 const imageMap = {
@@ -28,6 +28,23 @@ const imageMap = {
             <p class="text-xl md:text-2xl lg:text-3xl max-w-2xl mx-auto text-white mb-8">
                 Advancing UAV Technology Through Innovation and Excellence
             </p>
+            
+            <div class="mt-12 mb-8">
+                <p class="text-sm text-gray-300 mb-4 uppercase tracking-wider">Proudly Supported By</p>
+                <div class="flex flex-wrap items-center justify-center gap-8 md:gap-12">
+                    <div class="bg-white/10 backdrop-blur-lg rounded-lg p-4 hover:bg-white/20 transition-all duration-300">
+                        <img src="images/partner/cuav.png" alt="CUAV" class="h-12 md:h-26 object-contain opacity-90 hover:opacity-100 transition-opacity duration-300" loading="eager">
+                    </div>
+                    
+                    <div class="bg-white/10 backdrop-blur-lg rounded-lg p-3 hover:bg-white/20 transition-all duration-300">
+                        <img src="images/partner/rumahjasacnc.png" alt="Rumah Jasa CNC" class="h-8 md:h-20 object-contain opacity-90 hover:opacity-100 transition-opacity duration-300" loading="eager">
+                    </div>
+                    
+                    <div class="bg-white/10 backdrop-blur-lg rounded-lg p-3 hover:bg-white/20 transition-all duration-300">
+                        <img src="images/partner/sewunindokonsultan.png" alt="Sewu Nindo Konsultan" class="h-8 md:h-20 object-contain opacity-90 hover:opacity-100 transition-opacity duration-300" loading="eager">
+                    </div>
+                </div>
+            </div>
         </div>
     </section>
 
@@ -41,20 +58,20 @@ const imageMap = {
                     </div>
                     <div class="space-y-8">
                         <p class="text-lg md:text-xl leading-normal text-gray-700 mt-12 md:mt-18">The name “<strong>Biantara</strong>” is derived from the words “<strong>Bird</strong>” and “<strong>Nusantara</strong>,” representing <strong>a mechanical bird created by Indonesian youth.</strong> It reflects our mission to fly across the archipelago, while promoting innovation, precision, and national pride through UAV technology.</p>
-                        <p class="text-lg md:text-xl leading-normal text-gray-700">Biantara was established to participate in the Indonesian Flying Robot Contest (KRTI). We are a team of students from Universitas Jenderal Soedirman who share a strong passion for unmanned aerial technology and autonomous systems.</p>
-                        
-                        <div class="grid grid-cols-3 gap-6 mt-8">
-                            <div class="text-center">
+                        <p class="text-lg md:text-xl leading-normal text-gray-700">Biantara was established to participate in the Kontes Robot Terbang Indonesia (KRTI). We are a team of students from Universitas Jenderal Soedirman who share a strong passion for unmanned aerial technology and autonomous systems.</p>
+
+                        <div class="grid grid-cols-3 gap-1 sm:gap-6 mt-8 max-w-lg sm:max-w-none mx-auto mr-7 md:mr-0">
+                            <div class="text-center px-2">
                                 <div class="text-3xl font-bold text-red-600 mb-2">2022</div>
-                                <div class="text-gray-600">Founded</div>
+                                <div class="text-gray-600 text-base">Founded</div>
                             </div>
-                            <div class="text-center">
-                                <div class="text-3xl font-bold text-red-600 mb-2">30</div>
-                                <div class="text-gray-600">Active Members</div>
+                            <div class="text-center px-2">
+                                <div class="text-2xl sm:text-3xl font-bold text-red-600 mb-2">30</div>
+                                <div class="text-gray-600 text-base">Active Members</div>
                             </div>
-                            <div class="text-center">
-                                <div class="text-3xl font-bold text-red-600 mb-2">2</div>
-                                <div class="text-gray-600">Competitions</div>
+                            <div class="text-center px-2">
+                                <div class="text-2xl sm:text-3xl font-bold text-red-600 mb-2">2</div>
+                                <div class="text-gray-600 text-base">Competitions</div>
                             </div>
                         </div>
                     </div>
@@ -291,22 +308,17 @@ const imageMap = {
         <div class="container mx-auto px-4">
             <div class="text-center mb-12">
                 <div class="flex flex-col items-center justify-center mb-6">
-                    <h2 class="text-3xl md:text-4xl font-bold text-center text-gray-800">Our Partner</h2>
+                    <h2 class="text-3xl md:text-4xl font-bold text-center text-gray-800">Want to Partner With Us?</h2>
                     <img src="images/elements/line.webp" alt="" class="w-48 md:w-72 h-auto -mt-2" loading="lazy">
                 </div>
                 <p class="text-xl text-gray-600 max-w-2xl mx-auto mt-4">
-                    We are proud to collaborate with leading organizations that support our mission in advancing UAV technology
+                    Join our mission in advancing UAV technology. Contact us to explore partnership opportunities and support innovation in Indonesia.
                 </p>
-            </div>
-
-            <div class="mb-16">
-                <div class="flex justify-center mb-8">
-                    <img src="images/partner/cuav.png" alt="CUAV" loading="lazy" class="sponsor h-24 object-contain" data-aos="fade-up" data-aos-duration="1200" data-aos-offset="300">
-                </div>
                 
-                <div class="grid grid-cols-1 sm:grid-cols-2 gap-8 items-center justify-items-center max-w-2xl mx-auto">
-                    <img src="images/partner/rumahjasacnc.png" alt="Rumah Jasa CNC" loading="lazy" class="sponsor h-16 object-contain" data-aos="fade-up" data-aos-duration="1200" data-aos-offset="300">
-                    <img src="images/partner/sewunindokonsultan.png" alt="Sewu Nindo Konsultan" loading="lazy" class="sponsor h-16 object-contain" data-aos="fade-up" data-aos-duration="1200" data-aos-offset="300">
+                <div class="mt-8">
+                    <a href="mailto:contact@biantara.unsoed.ac.id" class="inline-block bg-red-600 hover:bg-red-700 text-white px-8 py-3 rounded-full font-bold transition-all duration-300 hover:shadow-lg transform hover:-translate-y-1">
+                        Get In Touch
+                    </a>
                 </div>
             </div>
         </div>
