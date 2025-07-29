@@ -135,3 +135,8 @@
 
 ### Changed
 - Changed area highlighted when hover on dropdown menu
+
+## Biantara V.A9.2 - 29-07-2025
+
+### Removed
+- Removed Want to Partner section
