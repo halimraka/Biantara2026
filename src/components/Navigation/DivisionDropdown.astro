@@ -51,14 +51,12 @@ const { currentPath } = Astro.props;
                     } else if (linkPath === '/division/management') {
                         link.classList.add('mx-2', 'mb-2');
                     }
-                } else {
-                    link.classList.remove('bg-red-100', 'font-bold', 'rounded-lg', 'mx-2', 'mt-2', 'mb-2');
                 }
             });
         }
-        
+
         setActiveState();
-        
+
         document.addEventListener('click', function(e) {
             const target = e.target as HTMLElement;
             
