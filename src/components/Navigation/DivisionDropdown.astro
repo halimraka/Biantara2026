@@ -16,15 +16,18 @@ const { currentPath } = Astro.props;
     
     <div id="division-dropdown" class="absolute left-0 w-50 bg-white text-gray-800 rounded-lg shadow-lg hidden">
         <a href="/division/racing-plane" 
-           class={`mt-2 mx-2 block px-4 py-2 hover:bg-red-100 hover:rounded-lg hover:mx-2 hover:mt-2 flex items-center gap-2 ${isActive(currentPath, '/division/racing-plane') ? 'bg-red-100 font-bold rounded-lg mx-2 mt-2' : ''}`}>
+           data-path="/division/racing-plane"
+           class="mt-2 mx-2 block px-4 py-2 hover:bg-red-100 hover:rounded-lg hover:mx-2 hover:mt-2 flex items-center gap-2">
            <img src="/images/elements/1.png" alt="Racing Plane Icon" class="w-5 h-5" loading="lazy">Racing Plane
         </a>
         <a href="/division/fixed-wing" 
-           class={`mx-2 block px-4 py-2 hover:bg-red-100 hover:rounded-lg hover:mx-2 flex items-center gap-2 ${isActive(currentPath, '/division/fixed-wing') ? 'bg-red-100 font-bold rounded-lg mx-2' : ''}`}>
+           data-path="/division/fixed-wing"
+           class="mx-2 block px-4 py-2 hover:bg-red-100 hover:rounded-lg hover:mx-2 flex items-center gap-2">
            <img src="/images/elements/2.png" alt="Fixed Wing Icon" class="w-5 h-5" loading="lazy">Fixed Wing
         </a>
         <a href="/division/management" 
-           class={`mb-2 mx-2 block px-4 py-2 hover:bg-red-100 hover:rounded-lg hover:mx-2 hover:mb-2 flex items-center gap-2 ${isActive(currentPath, '/division/management') ? 'bg-red-100 font-bold rounded-lg mx-2 mb-2' : ''}`}>
+           data-path="/division/management"
+           class="mb-2 mx-2 block px-4 py-2 hover:bg-red-100 hover:rounded-lg hover:mx-2 hover:mb-2 flex items-center gap-2">
            <img src="/images/elements/3.png" alt="Manager Icon" class="w-5 h-5" loading="lazy">Management
         </a>
     </div>
@@ -32,6 +35,30 @@ const { currentPath } = Astro.props;
 
 <script>
     document.addEventListener('DOMContentLoaded', function() {
+        function setActiveState() {
+            const currentPath = window.location.pathname;
+            const divisionLinks = document.querySelectorAll('#division-dropdown a[data-path]');
+            
+            divisionLinks.forEach(link => {
+                const linkPath = link.getAttribute('data-path');
+                if (currentPath === linkPath) {
+                    link.classList.add('bg-red-100', 'font-bold', 'rounded-lg');
+                    
+                    if (linkPath === '/division/racing-plane') {
+                        link.classList.add('mx-2', 'mt-2');
+                    } else if (linkPath === '/division/fixed-wing') {
+                        link.classList.add('mx-2');
+                    } else if (linkPath === '/division/management') {
+                        link.classList.add('mx-2', 'mb-2');
+                    }
+                } else {
+                    link.classList.remove('bg-red-100', 'font-bold', 'rounded-lg', 'mx-2', 'mt-2', 'mb-2');
+                }
+            });
+        }
+        
+        setActiveState();
+        
         document.addEventListener('click', function(e) {
             const target = e.target as HTMLElement;
             

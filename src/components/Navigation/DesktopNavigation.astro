@@ -9,8 +9,28 @@ const { currentPath } = Astro.props;
 
 <nav class="hidden md:flex space-x-6 items-center -mr-6">
     <a href="/about-us" 
-       class={`text-lg hover:text-black transition-colors ${isActive(currentPath, '/about-us') ? 'font-bold text-white' : ''}`}>
+       data-path="/about-us"
+       class="text-lg hover:text-black transition-colors">
        About Us
     </a>
     <DivisionDropdown currentPath={currentPath} />
 </nav>
+
+<script>
+    document.addEventListener('DOMContentLoaded', function() {
+        function setActiveState() {
+            const currentPath = window.location.pathname;
+            const aboutUsLink = document.querySelector('a[data-path="/about-us"]');
+            
+            if (aboutUsLink) {
+                if (currentPath === '/about-us') {
+                    aboutUsLink.classList.add('font-bold', 'text-white');
+                } else {
+                    aboutUsLink.classList.remove('font-bold', 'text-white');
+                }
+            }
+        }
+        
+        setActiveState();
+    });
+</script>
