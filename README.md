@@ -145,3 +145,9 @@
 
 ### Changed
 - Minor improvements
+
+## Biantara V.A9.4 - 30-07-2025
+
+### Changed
+- Known bug Fixing
+- Minor improvements
