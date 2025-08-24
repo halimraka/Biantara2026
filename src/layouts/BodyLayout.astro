@@ -22,10 +22,19 @@ const { pageTitle } = Astro.props;
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&family=Anton&family=Bebas+Neue&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <meta property="og:title" content="Biantara UAV" />
+    <meta property="og:description" content="Biantara UAV team from Universitas Jenderal Soedirman" />
+    <meta property="og:image" content="https://biantarauav.com/logo.png" />
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content="https://biantarauav.com/" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="Biantara UAV" />
+    <meta name="twitter:description" content="Biantara UAV team from Universitas Jenderal Soedirman" />
+    <meta name="twitter:image" content="https://biantarauav.com/logo.png" />
     <title>{pageTitle} | Biantara UAV</title>
 </head>
 <body>
-    <!-- HAYO NYARIIN APAAAAAAAAAAAA JGN ATTACK PLS -->
+    <!-- DONT ATTACK PLS -->
     <LoadingScreen />
     <Header />
     <slot />
@@ -35,5 +44,13 @@ const { pageTitle } = Astro.props;
 
         AOS.init()
     </script>
+    <script type="application/ld+json">
+    {
+    "@context": "https://schema.org",
+    "@type": "Organization",
+    "name": "Biantara UAV",
+    "url": "https://biantarauav.com",
+    "logo": "https://biantarauav.com/logo.png"
+    }
 </body>
 </html>
