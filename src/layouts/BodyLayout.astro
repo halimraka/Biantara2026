@@ -49,19 +49,41 @@ const { pageTitle, description, noindex } = Astro.props;
     "@context": "https://schema.org",
     "@type": "Organization",
     "name": "Biantara UAV",
+    "alternateName": "Biantara UAV Unsoed",
     "url": `${Astro.url.origin}`,
     "logo": `${Astro.url.origin}/logo.png`,
     "description": "Tim mahasiswa Universitas Jenderal Soedirman yang mengembangkan teknologi UAV untuk kompetisi KRTI",
+    "foundingDate": "2022",
+    "parentOrganization": {
+        "@type": "EducationalOrganization",
+        "name": "Universitas Jenderal Soedirman",
+        "alternateName": "Unsoed"
+    },
     "sameAs": [
         "https://instagram.com/biantarauav",
-        "https://youtube.com/@biantarauav"
+        "https://www.tiktok.com/@biantara.uav"
     ],
     "address": {
         "@type": "PostalAddress",
         "addressLocality": "Purbalingga",
         "addressRegion": "Central Java",
         "addressCountry": "Indonesia"
-    }
+    },
+    "contactPoint": {
+        "@type": "ContactPoint",
+        "contactType": "general inquiry",
+        "email": "biantarauav@gmail.com",
+        "telephone": "+62-899-6959-063",
+        "availableLanguage": ["Indonesian", "English"]
+    },
+    "knowsAbout": [
+        "UAV Technology",
+        "Drone Development", 
+        "Racing Plane",
+        "Fixed Wing Aircraft",
+        "KRTI Competition",
+        "Autonomous Systems"
+    ]
     }
 </body>
 </html>
