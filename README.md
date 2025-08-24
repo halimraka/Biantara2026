@@ -176,3 +176,8 @@
 
 ### Changed
 - Known bug Fixing
+
+## Biantara V.A9.4.6 - 24-08-2025
+
+### Changed
+- Known bug Fixing
