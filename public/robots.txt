@@ -1,0 +1,8 @@
+User-agent: *
+Allow: /
+
+Disallow: /about
+Disallow: /contact
+Disallow: /gallery
+
+Sitemap: https://biantarauav.com/sitemap.xml
