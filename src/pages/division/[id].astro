@@ -299,7 +299,7 @@ const getImagePath = (filename: string) => {
 
   <section id="team" class="py-16 bg-white">
     <div class="container mx-auto px-4">
-      {divisionName !== "Management" && (
+      {divisionName !== "Management" && divisionLead && (
         <div class="mb-16">
           <div class="flex items-center justify-center mb-12">
             <div class="flex-1 h-1 bg-red-600 max-w-xs"></div>

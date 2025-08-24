@@ -15,7 +15,7 @@ const imageMap = {
 }
 ---
 
-<BodyLayout pageTitle={pageTitle}>
+<BodyLayout pageTitle={pageTitle} description="Biantara UAV Unsoed - Tim mahasiswa Universitas Jenderal Soedirman yang mengembangkan teknologi drone untuk kompetisi KRTI. Memajukan inovasi UAV Indonesia melalui divisi Racing Plane dan Fixed Wing.">
     <section class="relative min-h-screen flex items-center justify-center overflow-hidden pt-20">
         <div class="absolute inset-0 z-0">
             <img src="/images/bg/unsoed.webp" alt="Universitas Jenderal Soedirman" class="w-full h-full object-cover" loading="eager">
@@ -318,24 +318,33 @@ const imageMap = {
         const hours = Math.floor((distance % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
         const minutes = Math.floor((distance % (1000 * 60 * 60)) / (1000 * 60));
         const seconds = Math.floor((distance % (1000 * 60)) / 1000);
-        document.getElementById("countdown-days").innerHTML = days.toString().padStart(2, '0');
-        document.getElementById("countdown-hours").innerHTML = hours.toString().padStart(2, '0');
-        document.getElementById("countdown-minutes").innerHTML = minutes.toString().padStart(2, '0');
-        document.getElementById("countdown-seconds").innerHTML = seconds.toString().padStart(2, '0');
+        
+        const daysEl = document.getElementById("countdown-days");
+        const hoursEl = document.getElementById("countdown-hours");
+        const minutesEl = document.getElementById("countdown-minutes");
+        const secondsEl = document.getElementById("countdown-seconds");
+        
+        if (daysEl) daysEl.innerHTML = days.toString().padStart(2, '0');
+        if (hoursEl) hoursEl.innerHTML = hours.toString().padStart(2, '0');
+        if (minutesEl) minutesEl.innerHTML = minutes.toString().padStart(2, '0');
+        if (secondsEl) secondsEl.innerHTML = seconds.toString().padStart(2, '0');
         
         if (distance < 0) {
             clearInterval(x);
-            document.getElementById("countdown-days").innerHTML = "00";
-            document.getElementById("countdown-hours").innerHTML = "00";
-            document.getElementById("countdown-minutes").innerHTML = "00";
-            document.getElementById("countdown-seconds").innerHTML = "00";
+            if (daysEl) daysEl.innerHTML = "00";
+            if (hoursEl) hoursEl.innerHTML = "00";
+            if (minutesEl) minutesEl.innerHTML = "00";
+            if (secondsEl) secondsEl.innerHTML = "00";
         }
         }, 1000);
 
         document.querySelectorAll('.faq-toggle').forEach(function(btn) {
             btn.addEventListener('click', function() {
-                const content = btn.nextElementSibling;
+                const content = btn.nextElementSibling as HTMLElement;
                 const icon = btn.querySelector('i');
+                
+                if (!content) return;
+                
                 const isOpen = !content.classList.contains('hidden');
 
                 if (!isOpen) {
