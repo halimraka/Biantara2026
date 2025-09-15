@@ -186,3 +186,9 @@
 
 ### Changed
 - Known bug Fixing
+
+## Biantara V.A9.4.8 - 16-09-2025
+
+### Changed
+- Updated link YouTube
+- Updated date
