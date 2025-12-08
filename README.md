@@ -242,3 +242,9 @@
 ### Changed
 
 - Updated partner
+
+## Biantara V.A9.4.93 - 08-12-2025
+
+### Changed
+
+- Updated size partner
