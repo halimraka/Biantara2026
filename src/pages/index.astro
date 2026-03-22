@@ -85,25 +85,24 @@ const imageMap = {
                             Biantara was established to participate in the Kontes Robot Terbang Indonesia (KRTI). We are a team of students from Universitas Jenderal Soedirman who share a strong passion for unmanned aerial technology and autonomous systems.
                         </p>
 
-                        <div class="grid grid-cols-3 gap-2 sm:gap-6 mt-10 max-w-lg sm:max-w-none mx-auto lg:mx-0 bg-white/5 border border-white/10 backdrop-blur-xl rounded-2xl p-6 shadow-2xl relative overflow-hidden">
-                            <div class="absolute top-0 left-0 w-full h-1/2 bg-gradient-to-b from-white/5 to-transparent pointer-events-none"></div>
-                            
-                            <div class="text-center px-2 border-r border-white/10">
-                                <div class="text-3xl md:text-4xl font-extrabold text-transparent bg-clip-text bg-gradient-to-b from-red-400 to-red-700 mb-2 drop-shadow-[0_2px_10px_rgba(220,38,38,0.4)] counter" data-target="2022">0</div>
-                                <div class="text-gray-400 text-xs md:text-sm font-semibold uppercase tracking-wider">Founded</div>
-                            </div>
-                            
-                            <div class="text-center px-2 border-r border-white/10">
-                                <div class="text-3xl md:text-4xl font-extrabold text-transparent bg-clip-text bg-gradient-to-b from-red-400 to-red-700 mb-2 drop-shadow-[0_2px_10px_rgba(220,38,38,0.4)] counter" data-target="44">0</div>
-                                <div class="text-gray-400 text-xs md:text-sm font-semibold uppercase tracking-wider">Active<br class="block sm:hidden"> Members</div>
-                            </div>
-                            
-                            <div class="text-center px-2">
-                                <div class="text-3xl md:text-4xl font-extrabold text-transparent bg-clip-text bg-gradient-to-b from-red-400 to-red-700 mb-2 drop-shadow-[0_2px_10px_rgba(220,38,38,0.4)] counter" data-target="3">0</div>
-                                <div class="text-gray-400 text-xs md:text-sm font-semibold uppercase tracking-wider">Competitions</div>
-                            </div>
-                        </div>
-                    </div>
+<div class="grid grid-cols-3 gap-2 sm:gap-6 mt-10 max-w-lg sm:max-w-none mx-auto lg:mx-0 bg-white/5 border border-white/10 backdrop-blur-xl rounded-2xl p-6 shadow-2xl relative overflow-hidden">
+    <div class="absolute top-0 left-0 w-full h-1/2 bg-gradient-to-b from-white/5 to-transparent pointer-events-none"></div>
+    
+    <div class="text-center px-2 border-r border-white/10">
+        <div class="text-3xl md:text-4xl font-extrabold text-transparent bg-clip-text bg-gradient-to-b from-red-400 to-red-700 mb-2 drop-shadow-[0_2px_10px_rgba(220,38,38,0.4)] counter" data-target="2022">0</div>
+        <div class="text-gray-400 text-xs md:text-sm font-semibold uppercase tracking-wider">Founded</div>
+    </div>
+    
+    <div class="text-center px-2 border-r border-white/10">
+        <div class="text-3xl md:text-4xl font-extrabold text-transparent bg-clip-text bg-gradient-to-b from-red-400 to-red-700 mb-2 drop-shadow-[0_2px_10px_rgba(220,38,38,0.4)] counter" data-target="44">0</div>
+        <div class="text-gray-400 text-xs md:text-sm font-semibold uppercase tracking-wider">Active Members</div>
+    </div>
+    
+    <div class="text-center px-2">
+        <div class="text-3xl md:text-4xl font-extrabold text-transparent bg-clip-text bg-gradient-to-b from-red-400 to-red-700 mb-2 drop-shadow-[0_2px_10px_rgba(220,38,38,0.4)] counter" data-target="3">0</div>
+        <div class="text-gray-400 text-xs md:text-sm font-semibold uppercase tracking-wider">Competitions</div>
+    </div>
+</div>                    </div>
                 </div>
                 
                 <div class="flex justify-center lg:justify-end mt-12 lg:mt-0 relative group" data-aos="fade-left" data-aos-duration="1000">
@@ -153,7 +152,7 @@ const imageMap = {
                     <img src="/icon/fw.webp" alt="Fixed Wing" class="w-full h-full object-contain relative z-10 transform group-hover:scale-110 transition-transform duration-500">
                 </div>
                 <h3 class="text-2xl font-bold text-white mb-3">Fixed Wing</h3>
-                <p class="text-gray-400 text-sm leading-relaxed max-w-xs font-light">Mengutamakan desain aerodinamis untuk dropping paket dan pemetaan wilayah yang presisi.</p>
+                <p class="text-gray-400 text-sm leading-relaxed max-w-xs font-light">Mengutamakan desain aerodinamis untuk pengiriman paket (delivery) dan pemetaan wilayah yang presisi.</p>
             </div>
 
         </div>
@@ -531,64 +530,33 @@ const imageMap = {
     </script>
 
 <script is:inline>
-    // SCRIPT COUNTER UP
-    const initCounters = () => {
-        const counters = document.querySelectorAll('.counter');
-        
-        const startCounter = (entries, observer) => {
-            entries.forEach(entry => {
-                if (entry.isIntersecting) {
-                    const counter = entry.target;
-                    const target = +counter.getAttribute('data-target');
-                    let count = 0;
-                    
-                    // Logic kecepatan: makin gede angkanya, makin gede lompatannya
-                    const increment = target > 100 ? Math.ceil(target / 80) : 1;
-                    const duration = target > 100 ? 15 : 40; 
-
-                    const updateCount = () => {
-                        if (count < target) {
-                            count += increment;
-                            counter.innerText = count > target ? target : count;
-                            setTimeout(updateCount, duration);
-                        } else {
-                            counter.innerText = target;
-                        }
-                    };
-
-                    updateCount();
-                    observer.unobserve(counter); // Jalan sekali aja pas discroll
-                }
-            });
-        };
-
-        const observer = new IntersectionObserver(startCounter, {
-            threshold: 0.7 
-        });
-
-        counters.forEach(counter => observer.observe(counter));
-    };
-
-    // SCRIPT HORIZONTAL SCROLL
     const initHorizontalScroll = () => {
         const wrapper = document.getElementById('journey-wrapper');
         const track = document.getElementById('journey-track');
 
         if (!wrapper || !track) return;
 
+        const speedMultiplier = 12; 
+
         const calcDynamicHeight = () => {
-            const maxScrollX = track.scrollWidth - window.innerWidth;
-            wrapper.style.height = `${maxScrollX * 1.5 + window.innerHeight}px`;
+            const maxScroll = track.scrollWidth - window.innerWidth;
+            wrapper.style.height = `${(maxScroll / speedMultiplier) + window.innerHeight}px`;
         };
 
         const updateScroll = () => {
             const rect = wrapper.getBoundingClientRect();
-            const maxScrollY = rect.height - window.innerHeight;
-            let scrollProgress = -rect.top / maxScrollY;
+            const wrapperTop = rect.top;
+            const wrapperHeight = rect.height;
+            const windowHeight = window.innerHeight;
+
+            let distanceScrolled = windowHeight - wrapperTop;
+            let totalScrollableDistance = wrapperHeight;
+            let scrollProgress = distanceScrolled / totalScrollableDistance;
+            
             scrollProgress = Math.max(0, Math.min(1, scrollProgress));
 
-            const maxScrollX = track.scrollWidth - window.innerWidth;
-            track.style.transform = `translateX(-${scrollProgress * maxScrollX}px)`;
+            const maxScroll = track.scrollWidth - window.innerWidth;
+            track.style.transform = `translateX(-${scrollProgress * maxScroll}px)`;
         };
 
         calcDynamicHeight();
@@ -601,14 +569,8 @@ const imageMap = {
         });
     };
 
-    // JALANKAN SEMUA FUNGSI
-    const initAll = () => {
-        initCounters();
-        initHorizontalScroll();
-    };
-
-    document.addEventListener('DOMContentLoaded', initAll);
-    document.addEventListener('astro:page-load', initAll);
+    document.addEventListener('DOMContentLoaded', initHorizontalScroll);
+    document.addEventListener('astro:page-load', initHorizontalScroll);
 </script>
 
     <style>
