@@ -7,29 +7,43 @@ const { currentPath } = Astro.props;
 ---
 
 <div class="relative">
-    <button id="division-button" class="text-lg flex items-center hover:text-black transition-colors">
+    <button id="division-button" class="text-sm md:text-base font-mono font-bold tracking-widest uppercase flex items-center text-gray-300 hover:text-red-500 transition-colors duration-300">
         Division
         <svg id="division-chevron" class="ml-2 w-4 h-4 transform transition-transform duration-300" fill="none" stroke="currentColor" viewBox="0 0 24 24">
             <path stroke-linecap="round" stroke-linejoin="round" stroke-width="3" d="M19 9l-7 7-7-7"></path>
         </svg>
     </button>
     
-    <div id="division-dropdown" class="absolute left-0 w-50 bg-white text-gray-800 rounded-lg shadow-lg hidden">
-        <a href="/division/racing-plane" 
-           data-path="/division/racing-plane"
-           class="mt-2 mx-2 block px-4 py-2 hover:bg-red-100 hover:rounded-lg hover:mx-2 hover:mt-2 flex items-center gap-2">
-           <img src="/images/elements/1.png" alt="Racing Plane Icon" class="w-5 h-5" loading="lazy">Racing Plane
-        </a>
-        <a href="/division/fixed-wing" 
-           data-path="/division/fixed-wing"
-           class="mx-2 block px-4 py-2 hover:bg-red-100 hover:rounded-lg hover:mx-2 flex items-center gap-2">
-           <img src="/images/elements/2.png" alt="Fixed Wing Icon" class="w-5 h-5" loading="lazy">Fixed Wing
-        </a>
-        <a href="/division/management" 
-           data-path="/division/management"
-           class="mb-2 mx-2 block px-4 py-2 hover:bg-red-100 hover:rounded-lg hover:mx-2 hover:mb-2 flex items-center gap-2">
-           <img src="/images/elements/3.png" alt="Manager Icon" class="w-5 h-5" loading="lazy">Management
-        </a>
+    <div id="division-dropdown" class="absolute left-0 mt-4 w-72 bg-[#050505]/95 backdrop-blur-md border border-red-600/20 rounded-xl shadow-[0_10px_40px_rgba(220,38,38,0.15)] hidden z-50 overflow-hidden">
+        
+        <div class="h-1 w-full bg-gradient-to-r from-red-600 to-red-900"></div>
+
+        <div class="p-2 flex flex-col gap-1">
+            <a href="/division/racing-plane" 
+               data-path="/division/racing-plane"
+               class="group block px-4 py-3 text-gray-400 hover:text-white hover:bg-red-600/20 hover:border-red-500/30 border border-transparent rounded-lg transition-all duration-300 flex items-center gap-3 font-mono text-xs md:text-sm tracking-wide">
+               <img src="/images/elements/1.png" alt="Racing Plane Icon" class="w-5 h-5 object-contain brightness-0 invert opacity-70 group-hover:opacity-100 group-hover:drop-shadow-[0_0_10px_rgba(220,38,38,0.8)] transition-all duration-300" loading="lazy">
+               RACING PLANE
+            </a>
+            <a href="/division/fixed-wing" 
+               data-path="/division/fixed-wing"
+               class="group block px-4 py-3 text-gray-400 hover:text-white hover:bg-red-600/20 hover:border-red-500/30 border border-transparent rounded-lg transition-all duration-300 flex items-center gap-3 font-mono text-xs md:text-sm tracking-wide">
+               <img src="/images/elements/2.png" alt="Fixed Wing Icon" class="w-5 h-5 object-contain brightness-0 invert opacity-70 group-hover:opacity-100 group-hover:drop-shadow-[0_0_10px_rgba(220,38,38,0.8)] transition-all duration-300" loading="lazy">
+               FIXED WING
+            </a>
+            <a href="/division/lela" 
+               data-path="/division/lela"
+               class="group block px-4 py-3 text-gray-400 hover:text-white hover:bg-red-600/20 hover:border-red-500/30 border border-transparent rounded-lg transition-all duration-300 flex items-center gap-3 font-mono text-xs md:text-sm tracking-wide">
+               <img src="/images/elements/4.png" alt="LELA Icon" class="w-5 h-5 object-contain brightness-0 invert opacity-70 group-hover:opacity-100 group-hover:drop-shadow-[0_0_10px_rgba(220,38,38,0.8)] transition-all duration-300" loading="lazy">
+               LELA
+            </a>
+            <a href="/division/management" 
+               data-path="/division/management"
+               class="group block px-4 py-3 text-gray-400 hover:text-white hover:bg-red-600/20 hover:border-red-500/30 border border-transparent rounded-lg transition-all duration-300 flex items-center gap-3 font-mono text-xs md:text-sm tracking-wide">
+               <img src="/images/elements/3.png" alt="Manager Icon" class="w-5 h-5 object-contain brightness-0 invert opacity-70 group-hover:opacity-100 group-hover:drop-shadow-[0_0_10px_rgba(220,38,38,0.8)] transition-all duration-300" loading="lazy">
+               MANAGEMENT
+            </a>
+        </div>
     </div>
 </div>
 
@@ -42,14 +56,15 @@ const { currentPath } = Astro.props;
             divisionLinks.forEach(link => {
                 const linkPath = link.getAttribute('data-path');
                 if (currentPath === linkPath) {
-                    link.classList.add('bg-red-100', 'font-bold', 'rounded-lg');
+                    // Dark mode active classes
+                    link.classList.remove('text-gray-400', 'border-transparent');
+                    link.classList.add('bg-red-600/20', 'border-red-500/50', 'text-white', 'font-bold', 'shadow-[inset_0_0_15px_rgba(220,38,38,0.1)]');
                     
-                    if (linkPath === '/division/racing-plane') {
-                        link.classList.add('mx-2', 'mt-2');
-                    } else if (linkPath === '/division/fixed-wing') {
-                        link.classList.add('mx-2');
-                    } else if (linkPath === '/division/management') {
-                        link.classList.add('mx-2', 'mb-2');
+                    // Bikin icon nyala kalau lagi di halaman aktif
+                    const img = link.querySelector('img');
+                    if(img) {
+                        img.classList.remove('opacity-70');
+                        img.classList.add('opacity-100', 'drop-shadow-[0_0_10px_rgba(220,38,38,0.8)]');
                     }
                 }
             });

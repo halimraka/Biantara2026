@@ -6,7 +6,7 @@ import MobileNavigation from "./Navigation/MobileNavigation.astro";
 const currentPath = Astro.url.pathname;
 ---
 
-<header class="header-bg text-white shadow-lg fixed top-0 w-full z-9998">
+<header class="fixed w-full z-[9998] top-0 transition-all duration-300 bg-black/40 backdrop-blur-md border-b border-white/10 text-white">
     <div class="container mx-auto px-4">
         <div class="flex items-center justify-between py-3">
             <Logo />

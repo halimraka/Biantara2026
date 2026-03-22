@@ -10,8 +10,8 @@ const { currentPath } = Astro.props;
 <nav class="hidden md:flex space-x-6 items-center -mr-6">
     <a href="/about-us" 
        data-path="/about-us"
-       class="text-lg hover:text-black transition-colors">
-       About Us
+       class="text-sm md:text-base font-mono font-bold tracking-widest uppercase flex items-center text-gray-300 hover:text-red-500 transition-colors duration-300">
+       ABOUT US
     </a>
     <DivisionDropdown currentPath={currentPath} />
 </nav>
@@ -24,9 +24,13 @@ const { currentPath } = Astro.props;
             
             if (aboutUsLink) {
                 if (currentPath === '/about-us') {
-                    aboutUsLink.classList.add('font-bold', 'text-white');
+                    // Kalo lagi di halaman About Us, bikin jadi putih terang
+                    aboutUsLink.classList.add('text-white');
+                    aboutUsLink.classList.remove('text-gray-300');
                 } else {
-                    aboutUsLink.classList.remove('font-bold', 'text-white');
+                    // Kalo ngga, balik ke abu-abu standar kayak menu Division
+                    aboutUsLink.classList.remove('text-white');
+                    aboutUsLink.classList.add('text-gray-300');
                 }
             }
         }

@@ -1,166 +1,210 @@
-<div id="loading-screen" class="loading-screen">
-    <div class="loading-container">
-        <div class="loading-logo">
-            <img src="/icon/biantara.png" alt="Logo Biantara UAV Universitas Jenderal Soedirman" class="logo-shake"/>
-        </div>
-        
-        <div class="loading-bar">
-            <div class="loading-bar-fill" id="loading-bar-fill"></div>
-        </div>
-    </div>
-</div>
+---
+// src/components/LoadingScreen.astro
+---
 
 <style>
-    .loading-screen {
-        position: fixed;
-        inset: 0;
-        background: linear-gradient(135deg, #1a1a1a 0%, #2d2d2d 50%, #1a1a1a 100%);
-        display: flex;
-        justify-content: center;
-        align-items: center;
-        z-index: 9999;
-        transition: opacity 0.5s ease-out, visibility 0.5s ease-out;;
-    }
-
-    .loading-screen.fade-out {
-        opacity: 0;
-        visibility: hidden;
-    }
-
-    .loading-container {
-        display: flex;
-        align-items: center;
-        justify-content: center;
-        width: 80%;
-        max-width: 500px;
-    }
-
-    .loading-logo {
-        margin-right: 40px;
-    }
-
-    .logo-shake {
-        width: 85px;
-        height: 85px;
-        animation: shake 0.4s ease-in-out infinite alternate;
-        filter: drop-shadow(0 0 10px rgba(220, 38, 38, 0.5));
-    }
-
-    @keyframes shake {
-        0% { transform: translateX(0) rotate(-2deg); }
-        10% { transform: translateX(-5px) rotate(2deg); }
-        20% { transform: translateX(4px) rotate(-2deg); }
-        30% { transform: translateX(-4px) rotate(1deg); }
-        40% { transform: translateX(3px) rotate(-1deg); }
-        50% { transform: translateX(-3px) rotate(1deg); }
-        60% { transform: translateX(2px) rotate(-1deg); }
-        70% { transform: translateX(-2px) rotate(1deg); }
-        80% { transform: translateX(1px) rotate(-1deg); }
-        90% { transform: translateX(-1px) rotate(1deg); }
-        100% { transform: translateX(0) rotate(0deg); }
-    }
-
-    .loading-bar {
-        flex-grow: 1;
-        height: 8px;
-        background-color: rgba(255, 255, 255, 0.2);
-        border-radius: 4px;
-        overflow: hidden;
-        box-shadow: 0 0 10px rgba(0, 0, 0, 0.3);
-    }
-
-    .loading-bar-fill {
-        height: 100%;
-        background: linear-gradient(90deg, #dc2626, #ef4444, #f87171);
-        border-radius: 4px;
-        width: 0%;
-        transition: width 0.3s ease;
-        box-shadow: 0 0 15px rgba(220, 38, 38, 0.7);
-    }
-
-    #main-content {
-        opacity: 0;
-        transition: opacity 0.5s ease-in;
-    }
-
-    #main-content.show {
-        opacity: 1;
-    }
-
-    @media (max-width: 768px) {
-        .loading-container {
-            width: 90%;
-            flex-direction: column;
-        }
-
-        .loading-logo {
-            margin-right: 0;
-            margin-bottom: 20px;
-        }
-
-        .loading-bar {
-            width: 100%;
-        }
-        
-        .logo-shake {
-            width: 50px;
-            height: 50px;
-        }
+    /* Bikin efek pudar di ujung atas & bawah HUD Tape */
+    .hud-mask {
+        -webkit-mask-image: linear-gradient(to bottom, transparent 0%, black 25%, black 75%, transparent 100%);
+        mask-image: linear-gradient(to bottom, transparent 0%, black 25%, black 75%, transparent 100%);
     }
 </style>
 
-<script>
-    function initLoadingScreen() {
-        const loadingScreen = document.getElementById('loading-screen');
-        const mainContent = document.getElementById('main-content');
-        const loadingBarFill = document.getElementById('loading-bar-fill');
-        
-        if (!loadingScreen || !loadingBarFill) {
-            console.warn('Loading screen elements not found');
-            return;
-        }
+<div id="aerospace-preloader" class="fixed inset-0 z-[9999] bg-[#020202] flex items-center justify-center font-mono overflow-hidden transition-opacity duration-700">
+    
+    <div class="absolute inset-0 bg-[linear-gradient(rgba(220,38,38,0.05)_1px,transparent_1px),linear-gradient(90deg,rgba(220,38,38,0.05)_1px,transparent_1px)] bg-[size:50px_50px] pointer-events-none"></div>
+
+    <div class="relative w-[95vw] md:w-[800px] h-[80vh] md:h-[500px] border border-red-600/20 bg-red-900/5 flex flex-col items-center justify-center shadow-[inset_0_0_50px_rgba(220,38,38,0.05)]">
+
+        <div class="absolute top-4 left-4 w-8 md:w-12 h-8 md:h-12 border-t-2 border-l-2 border-red-600/80"></div>
+        <div class="absolute top-4 right-4 w-8 md:w-12 h-8 md:h-12 border-t-2 border-r-2 border-red-600/80"></div>
+        <div class="absolute bottom-4 left-4 w-8 md:w-12 h-8 md:h-12 border-b-2 border-l-2 border-red-600/80"></div>
+        <div class="absolute bottom-4 right-4 w-8 md:w-12 h-8 md:h-12 border-b-2 border-r-2 border-red-600/80"></div>
+
+        <div class="absolute top-6 md:top-8 flex flex-col items-center w-full max-w-[250px] md:max-w-[400px]">
+            <div class="absolute inset-0 z-10 bg-gradient-to-r from-[#020202] via-transparent to-[#020202] pointer-events-none w-full h-8"></div>
+            <div class="w-full overflow-hidden relative h-6 flex justify-center items-center">
+                <div id="hud-compass" class="absolute flex gap-6 md:gap-8 text-red-500/60 text-[10px] md:text-xs font-bold tracking-widest whitespace-nowrap will-change-transform" style="transform: translateX(40px);">
+                    <span>230</span><span>240</span><span>250</span><span>260</span><span>270</span><span>280</span><span>290</span><span>300</span><span>310</span><span>320</span><span>330</span><span>340</span><span>350</span><span>360</span>
+                </div>
+            </div>
+            <div class="w-0 h-0 border-l-[6px] border-r-[6px] border-b-[8px] border-transparent border-b-white drop-shadow-[0_0_8px_rgba(255,255,255,1)] mt-1 z-20"></div>
+            <div id="hud-heading-readout" class="text-white text-[10px] md:text-xs font-black mt-1 bg-red-600/20 px-2 py-0.5 border border-red-500/50 shadow-[0_0_10px_rgba(220,38,38,0.5)] z-20">288</div>
+        </div>
+
+        <div class="absolute left-2 md:left-8 top-1/2 -translate-y-1/2 flex flex-col items-center z-10">
+            <span class="text-red-500 font-bold text-[10px] tracking-widest mb-1 z-20">ASPD</span>
+            <div class="relative h-[200px] md:h-[280px] w-12 md:w-16 border-r-2 border-red-600/50 hud-mask overflow-hidden">
+                <div id="hud-spd-tape" class="absolute bottom-1/2 right-0 w-full flex flex-col items-end transition-transform duration-75 ease-linear will-change-transform" style="transform: translateY(20px);">
+                    <div class="h-[40px] flex items-center pr-2 text-red-500/50 text-[10px] md:text-xs">140</div>
+                    <div class="h-[40px] flex items-center pr-2 text-red-500/50 text-[10px] md:text-xs">120</div>
+                    <div class="h-[40px] flex items-center pr-2 text-red-500/50 text-[10px] md:text-xs">100</div>
+                    <div class="h-[40px] flex items-center pr-2 text-red-500/50 text-[10px] md:text-xs">080</div>
+                    <div class="h-[40px] flex items-center pr-2 text-red-500/50 text-[10px] md:text-xs">060</div>
+                    <div class="h-[40px] flex items-center pr-2 text-red-500/50 text-[10px] md:text-xs">040</div>
+                    <div class="h-[40px] flex items-center pr-2 text-red-500/50 text-[10px] md:text-xs">020</div>
+                    <div class="h-[40px] flex items-center pr-2 text-red-500/50 text-[10px] md:text-xs font-bold text-red-500">000</div>
+                </div>
+            </div>
+            <div class="absolute top-1/2 right-0 translate-x-full -translate-y-1/2 flex items-center z-20">
+                <span class="w-3 h-0.5 bg-red-600 mr-1"></span>
+                <span id="hud-spd-readout" class="text-white text-sm md:text-xl font-bold bg-red-600/40 backdrop-blur-sm px-1 md:px-2 py-0.5 border border-red-600/50 shadow-[0_0_10px_rgba(220,38,38,0.5)]">000</span>
+            </div>
+        </div>
+
+        <div class="absolute right-2 md:right-8 top-1/2 -translate-y-1/2 flex flex-col items-center z-10">
+            <span class="text-red-500 font-bold text-[10px] tracking-widest mb-1 z-20">ALT</span>
+            <div class="relative h-[200px] md:h-[280px] w-12 md:w-16 border-l-2 border-red-600/50 hud-mask overflow-hidden">
+                <div id="hud-alt-tape" class="absolute bottom-1/2 left-0 w-full flex flex-col items-start transition-transform duration-75 ease-linear will-change-transform" style="transform: translateY(20px);">
+                    <div class="h-[40px] flex items-center pl-2 text-red-500/50 text-[10px] md:text-xs">450</div>
+                    <div class="h-[40px] flex items-center pl-2 text-red-500/50 text-[10px] md:text-xs">400</div>
+                    <div class="h-[40px] flex items-center pl-2 text-red-500/50 text-[10px] md:text-xs">350</div>
+                    <div class="h-[40px] flex items-center pl-2 text-red-500/50 text-[10px] md:text-xs">300</div>
+                    <div class="h-[40px] flex items-center pl-2 text-red-500/50 text-[10px] md:text-xs">250</div>
+                    <div class="h-[40px] flex items-center pl-2 text-red-500/50 text-[10px] md:text-xs">200</div>
+                    <div class="h-[40px] flex items-center pl-2 text-red-500/50 text-[10px] md:text-xs">150</div>
+                    <div class="h-[40px] flex items-center pl-2 text-red-500/50 text-[10px] md:text-xs">100</div>
+                    <div class="h-[40px] flex items-center pl-2 text-red-500/50 text-[10px] md:text-xs">050</div>
+                    <div class="h-[40px] flex items-center pl-2 text-red-500/50 text-[10px] md:text-xs font-bold text-red-500">000</div>
+                </div>
+            </div>
+            <div class="absolute top-1/2 left-0 -translate-x-full -translate-y-1/2 flex items-center z-20">
+                <span id="hud-alt-readout" class="text-white text-sm md:text-xl font-bold bg-red-600/40 backdrop-blur-sm px-1 md:px-2 py-0.5 border border-red-600/50 shadow-[0_0_10px_rgba(220,38,38,0.5)] mr-1">000</span>
+                <span class="w-3 h-0.5 bg-red-600"></span>
+            </div>
+        </div>
+
+        <div class="relative flex flex-col items-center justify-center w-full max-w-[250px] md:max-w-[350px]">
+            <img src="/icon/biantara.png" alt="Biantara" class="absolute w-20 md:w-32 h-auto opacity-10" />
+
+            <div class="flex items-center gap-8 md:gap-16 mb-8 md:mb-12 opacity-70">
+                <div class="w-8 md:w-16 h-0.5 bg-red-500"></div>
+                <div class="text-red-500 text-[10px]">10</div>
+                <div class="w-8 md:w-16 h-0.5 bg-red-500"></div>
+            </div>
+
+            <div class="flex items-center gap-2 z-10">
+                <div class="w-10 md:w-16 h-1 bg-red-600 shadow-[0_0_10px_rgba(220,38,38,0.8)] rounded-l-full"></div>
+                <div class="w-4 h-4 md:w-6 md:h-6 border-2 border-red-600 rounded-full flex items-center justify-center shadow-[0_0_10px_rgba(220,38,38,0.8)]">
+                    <div class="w-1 h-1 bg-white rounded-full animate-ping"></div>
+                </div>
+                <div class="w-10 md:w-16 h-1 bg-red-600 shadow-[0_0_10px_rgba(220,38,38,0.8)] rounded-r-full"></div>
+            </div>
+
+            <div class="flex items-center gap-8 md:gap-16 mt-8 md:mb-12 opacity-70">
+                <div class="w-8 md:w-16 h-0.5 border-t-2 border-dashed border-red-500 bg-transparent"></div>
+                <div class="text-red-500 text-[10px]">-10</div>
+                <div class="w-8 md:w-16 h-0.5 border-t-2 border-dashed border-red-500 bg-transparent"></div>
+            </div>
+        </div>
+
+        <div class="absolute bottom-6 md:bottom-10 flex flex-col items-center w-full">
+            <div id="hud-main-status" class="bg-red-600 text-white text-[10px] md:text-xs font-bold px-4 py-1.5 tracking-widest uppercase mb-3 animate-pulse border border-red-400">
+                GCS UPLINK: CONNECTING...
+            </div>
+            <div class="flex gap-4 md:gap-8 text-[8px] md:text-[10px] text-red-500 tracking-[0.2em] font-bold">
+                <span id="sys-imu" class="opacity-50 transition-opacity duration-300">IMU: WAIT</span>
+                <span id="sys-gps" class="opacity-50 transition-opacity duration-300">GPS: WAIT</span>
+                <span id="sys-arm" class="opacity-50 transition-opacity duration-300">MOTOR: SAFE</span>
+            </div>
+        </div>
+
+    </div>
+</div>
+
+<script is:inline>
+    function initFlightHUD() {
+        const preloader = document.getElementById('aerospace-preloader');
+        if (!preloader) return;
         
         document.body.style.overflow = 'hidden';
+
+        const altTape = document.getElementById('hud-alt-tape');
+        const spdTape = document.getElementById('hud-spd-tape');
+        const altReadout = document.getElementById('hud-alt-readout');
+        const spdReadout = document.getElementById('hud-spd-readout');
         
-        let progress = 0;
-        const loadingDuration = 1500;
-        const updateInterval = 30;
-        const increment = (100 / (loadingDuration / updateInterval));
+        const compassTrack = document.getElementById('hud-compass');
+        const headingReadout = document.getElementById('hud-heading-readout');
         
-        const progressInterval = setInterval(() => {
-            progress += increment;
+        const mainStatus = document.getElementById('hud-main-status');
+        const sysImu = document.getElementById('sys-imu');
+        const sysGps = document.getElementById('sys-gps');
+        const sysArm = document.getElementById('sys-arm');
+
+        let alt = 0;
+        let spd = 0;
+        let compassX = 40; 
+        let currentHeading = 288; 
+
+        // RUMUS SINKRONISASI PITA
+        // Tinggi 1 block angka di HTML = 40px
+        // ALT interval per angka = 50. Jadi 1 ALT = 40/50 = 0.8px offset
+        // SPD interval per angka = 20. Jadi 1 SPD = 40/20 = 2px offset
+
+        const telemetryInterval = setInterval(() => {
+            if(alt < 340) alt += Math.floor(Math.random() * 8) + 3;
+            if(spd < 95) spd += Math.floor(Math.random() * 3) + 1;
             
-            if (progress >= 100) {
-                progress = 100;
-                clearInterval(progressInterval);
-                setTimeout(() => hideLoadingScreen(), 200);
-            }
+            // Fluktuasi kecil biar realistis
+            let displayAlt = alt + Math.floor(Math.random() * 4) - 2;
+            let displaySpd = spd + Math.floor(Math.random() * 3) - 1;
+
+            if (altReadout) altReadout.innerText = displayAlt.toString().padStart(3, '0');
+            if (spdReadout) spdReadout.innerText = displaySpd.toString().padStart(3, '0');
+
+            // Geser pita sesuai kecepatan & ketinggian asli!
+            if (altTape) altTape.style.transform = `translateY(${20 + (displayAlt * 0.8)}px)`;
+            if (spdTape) spdTape.style.transform = `translateY(${20 + (displaySpd * 2)}px)`;
+
+            compassX -= 1.5; 
+            currentHeading += 0.35; 
+
+            if (compassTrack) compassTrack.style.transform = `translateX(${compassX}px)`;
+            if (headingReadout) headingReadout.innerText = Math.floor(currentHeading).toString().padStart(3, '0');
+        }, 50);
+
+        setTimeout(() => {
+            sysImu.innerText = "IMU: CALIBRATED";
+            sysImu.classList.replace('opacity-50', 'opacity-100');
+            sysImu.classList.add('text-green-400');
+        }, 600);
+
+        setTimeout(() => {
+            sysGps.innerText = "GPS: 3D FIX";
+            sysGps.classList.replace('opacity-50', 'opacity-100');
+            sysGps.classList.add('text-green-400');
+            mainStatus.innerText = "ALL SYSTEMS NOMINAL";
+        }, 1200);
+
+        setTimeout(() => {
+            sysArm.innerText = "MOTOR: ARMED";
+            sysArm.classList.replace('opacity-50', 'opacity-100');
+            sysArm.classList.replace('text-red-500', 'text-yellow-400');
+            mainStatus.innerText = "READY FOR TAKEOFF";
+            mainStatus.classList.replace('bg-red-600', 'bg-green-600');
+            mainStatus.classList.replace('border-red-400', 'border-green-400');
+        }, 1800);
+
+        setTimeout(() => {
+            clearInterval(telemetryInterval);
             
-            loadingBarFill.style.width = progress + '%';
-        }, updateInterval);
-        
-        function hideLoadingScreen() {
-            const loadingScreen = document.getElementById('loading-screen');
-            if (loadingScreen) {
-                loadingScreen.classList.add('fade-out');
+            preloader.style.opacity = '0';
+            preloader.style.pointerEvents = 'none'; 
+            
+            setTimeout(() => {
+                const mainContent = document.getElementById('main-content');
+                if (mainContent) mainContent.classList.add('show');
                 
-                setTimeout(() => {
-                    if (mainContent) {
-                        mainContent.classList.add('show');
-                    }
-                    
-                    setTimeout(() => {
-                        loadingScreen.style.display = 'none';
-                        document.body.style.overflow = 'auto';
-                    }, 500);
-                }, 200);
-            }
-        }
+                preloader.style.display = 'none';
+                document.body.style.overflow = 'auto'; 
+            }, 700);
+        }, 2200); 
     }
-    
+
     if (document.readyState === 'loading') {
-        document.addEventListener('DOMContentLoaded', initLoadingScreen);
+        document.addEventListener('DOMContentLoaded', initFlightHUD);
     } else {
-        initLoadingScreen();
+        initFlightHUD();
     }
 </script>

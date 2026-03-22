@@ -7,22 +7,35 @@ const { currentPath } = Astro.props;
 ---
 
 <div>
-    <button id="mobile-division-btn" class="text-lg py-2 flex items-center w-full justify-between">
+    <button id="mobile-division-btn" class="text-base md:text-lg py-2 flex items-center w-full justify-between text-gray-300 hover:text-red-500 transition-colors duration-300 font-mono tracking-widest uppercase font-bold">
         Division
         <i class="fas fa-chevron-down text-sm transform transition-transform duration-300"></i>
     </button>
-    <div id="mobile-division-menu" class="hidden flex flex-col ml-4">
+    
+    <div id="mobile-division-menu" class="hidden flex flex-col ml-2 mt-2 gap-1 border-l border-red-600/30 pl-2">
+        
         <a href="/division/racing-plane" 
-           class={`block py-2 pl-2 pr-4 hover:bg-red-100 hover:rounded-md flex items-center gap-2 ${isActive(currentPath, '/division/racing-plane') ? 'bg-red-100 font-bold text-red-700 rounded-md' : ''}`}>
-           <img src="/images/elements/1.png" alt="Racing Plane Icon" class="w-5 h-5" loading="lazy">Racing Plane
+           class={`group block py-3 pl-3 pr-4 border border-transparent transition-all duration-300 flex items-center gap-3 font-mono text-xs md:text-sm tracking-wide ${isActive(currentPath, '/division/racing-plane') ? 'bg-red-600/20 border-red-500/50 text-white font-bold rounded-lg shadow-[inset_0_0_15px_rgba(220,38,38,0.1)]' : 'text-gray-400 hover:text-white hover:bg-red-600/20 hover:border-red-500/30 rounded-lg'}`}>
+           <img src="/images/elements/1.png" alt="Racing Plane Icon" class={`w-5 h-5 object-contain brightness-0 invert transition-all duration-300 ${isActive(currentPath, '/division/racing-plane') ? 'opacity-100 drop-shadow-[0_0_10px_rgba(220,38,38,0.8)]' : 'opacity-70 group-hover:opacity-100 group-hover:drop-shadow-[0_0_10px_rgba(220,38,38,0.8)]'}`} loading="lazy">
+           RACING PLANE
         </a>
+        
         <a href="/division/fixed-wing" 
-           class={`block py-2 pl-2 pr-4 hover:bg-red-100 hover:rounded-md flex items-center gap-2 ${isActive(currentPath, '/division/fixed-wing') ? 'bg-red-100 font-bold text-red-700 rounded-md' : ''}`}>
-           <img src="/images/elements/2.png" alt="Fixed Wing Icon" class="w-5 h-5" loading="lazy">Fixed Wing
+           class={`group block py-3 pl-3 pr-4 border border-transparent transition-all duration-300 flex items-center gap-3 font-mono text-xs md:text-sm tracking-wide ${isActive(currentPath, '/division/fixed-wing') ? 'bg-red-600/20 border-red-500/50 text-white font-bold rounded-lg shadow-[inset_0_0_15px_rgba(220,38,38,0.1)]' : 'text-gray-400 hover:text-white hover:bg-red-600/20 hover:border-red-500/30 rounded-lg'}`}>
+           <img src="/images/elements/2.png" alt="Fixed Wing Icon" class={`w-5 h-5 object-contain brightness-0 invert transition-all duration-300 ${isActive(currentPath, '/division/fixed-wing') ? 'opacity-100 drop-shadow-[0_0_10px_rgba(220,38,38,0.8)]' : 'opacity-70 group-hover:opacity-100 group-hover:drop-shadow-[0_0_10px_rgba(220,38,38,0.8)]'}`} loading="lazy">
+           FIXED WING
         </a>
+
+        <a href="/division/lela" 
+           class={`group block py-3 pl-3 pr-4 border border-transparent transition-all duration-300 flex items-center gap-3 font-mono text-xs md:text-sm tracking-wide ${isActive(currentPath, '/division/lela') ? 'bg-red-600/20 border-red-500/50 text-white font-bold rounded-lg shadow-[inset_0_0_15px_rgba(220,38,38,0.1)]' : 'text-gray-400 hover:text-white hover:bg-red-600/20 hover:border-red-500/30 rounded-lg'}`}>
+           <img src="/images/elements/4.png" alt="LELA Icon" class={`w-5 h-5 object-contain brightness-0 invert transition-all duration-300 ${isActive(currentPath, '/division/lela') ? 'opacity-100 drop-shadow-[0_0_10px_rgba(220,38,38,0.8)]' : 'opacity-70 group-hover:opacity-100 group-hover:drop-shadow-[0_0_10px_rgba(220,38,38,0.8)]'}`} loading="lazy">
+           LELA
+        </a>
+
         <a href="/division/management" 
-           class={`block py-2 pl-2 pr-4 hover:bg-red-100 hover:rounded-md flex items-center gap-2 ${isActive(currentPath, '/division/management') ? 'bg-red-100 font-bold text-red-700 rounded-md' : ''}`}>
-           <img src="/images/elements/3.png" alt="Manager Icon" class="w-5 h-5" loading="lazy">Management
+           class={`group block py-3 pl-3 pr-4 border border-transparent transition-all duration-300 flex items-center gap-3 font-mono text-xs md:text-sm tracking-wide ${isActive(currentPath, '/division/management') ? 'bg-red-600/20 border-red-500/50 text-white font-bold rounded-lg shadow-[inset_0_0_15px_rgba(220,38,38,0.1)]' : 'text-gray-400 hover:text-white hover:bg-red-600/20 hover:border-red-500/30 rounded-lg'}`}>
+           <img src="/images/elements/3.png" alt="Manager Icon" class={`w-5 h-5 object-contain brightness-0 invert transition-all duration-300 ${isActive(currentPath, '/division/management') ? 'opacity-100 drop-shadow-[0_0_10px_rgba(220,38,38,0.8)]' : 'opacity-70 group-hover:opacity-100 group-hover:drop-shadow-[0_0_10px_rgba(220,38,38,0.8)]'}`} loading="lazy">
+           MANAGEMENT
         </a>
     </div>
 </div>
